@@ -60,3 +60,31 @@ The notebook used SciPy optimization with an L2 penalty of 1.0 and Efron handlin
 The initial lifelines installation failed during the offline dependency build. The SciPy implementation removed that dependency and closely matched the earlier predictions on the six visible placeholders. Agreement on those placeholders is a limited check, not evidence of hidden-cohort performance.
 
 **Next question** — Can a compact clinical feature set improve ranking across study settings? Registry validation can guide comparisons, while trial performance remains unknown locally.
+
+## Phase 11 — Compact feature audit
+
+Notebook reference — `11_compact_feature_audit.ipynb` (local working notebook).
+
+The audit compared the 31-predictor baseline with a 38-predictor compact panel. ECOG summaries were available for 1,041 of 1,146 registry patients. The prior medication progression fraction was available for 264 patients.
+
+Initial staging day was recorded for every patient and preceded treatment start. Its median was −1,207.5 days relative to treatment start. The field describes initial staging and should not be assumed to be the diagnosis date.
+
+## Phase 12 — Matched panel validation
+
+Notebook reference — `12_compact_panel_validation.ipynb` (local working notebook).
+
+**Question** — Do staging day, prior treatment and questionnaire summaries contribute to registry ranking?
+
+Five configurations were evaluated on the same five-fold splits across three seeds. The table reports mean fold C-index and wins against the baseline on 15 matched folds.
+
+| Configuration | Mean C-index | Wins vs baseline | Prior masked C-index |
+|---|---:|---:|---:|
+| Baseline | 0.6133 | — | 0.6047 |
+| Compact | 0.6186 | 12/15 | 0.6115 |
+| Compact without questionnaires | 0.6205 | 10/15 | 0.6131 |
+| Compact without staging day | 0.6133 | 9/15 | 0.6061 |
+| Compact without prior treatment | 0.6117 | 7/15 | 0.6117 |
+
+Compact exceeded its no-staging-day ablation on 14 of 15 folds, with a mean paired gain of 0.0053. The no-questionnaire panel had the highest mean but beat compact on only 6 of 15 folds. One fold contributed a difference of 0.0364.
+
+The next check uses fresh split assignments to test staging-day and questionnaire choices. The same patients are reused, and masking cannot establish performance in the clinical-trial cohort.
