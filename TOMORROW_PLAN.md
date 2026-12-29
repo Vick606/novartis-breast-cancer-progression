@@ -1,5 +1,11 @@
 # Novartis breast cancer — improvement plan for 29 December 2026
 
+## Status after Submission 2 (29 December 2026)
+
+- Submission 2 (XGBoost-250, compact panel without questionnaires) ran cleanly offline and scored **0.67**, no improvement over Submission 1. Slot 2 is consumed.
+- The planned local registry gains (+0.015 C-index) did not move the stratified public leaderboard.
+- Slot 3 (frozen rank blend) is held. A research phase precedes any further submission.
+
 ## Starting point
 
 - Submission 01 scored **0.67** on the public leaderboard, as reported by the user. The user reported a leader at **0.84**. The leaderboard values were not independently verified in this review.
