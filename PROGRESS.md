@@ -313,3 +313,21 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Mean component Spearman correlation was 0.844, leaving partial complementarity. The two blend weights are close and neither is clearly dominant.
 - Gains are small relative to seed variability, and the splits reuse registry patients. Trial performance remains unknown.
 - Next, select the submission 2 candidate against the planned gates before any Kaggle run.
+
+## Submission 2 preparation — XGBoost survival boosting
+
+- Selected candidate A: XGBoost `survival:cox` alone on the 28-predictor compact panel without questionnaires, 250 rounds, seed 42, Phase 14 parameters. The 50/50 rank blend stays reserved for slot 3.
+- Created `kaggle/16_submission_02_xgboost.ipynb` and the copy-paste guide `kaggle/16_submission_02_cells.md`.
+- The embedded Polars feature pipeline and preprocessing match the locally verified Phase 14-15 implementation. No lifelines is used; XGBoost, Polars and scikit-learn are preinstalled in the Kaggle image.
+- Preprocessing is fitted on all training patients and applied to the dynamically loaded test split. Output IDs, columns and finiteness are validated against the sample submission.
+- Local evidence: registry C-index 0.6288 (Phase 14 seeds) and 0.6270 (Phase 15 fresh seeds); prior-masked 0.6184 and 0.6165. Trial performance remains unknown.
+- The user will run Save & Run All offline on Kaggle and report the committed result before submission.
+
+## Submission 2 review — XGBoost boosting
+
+- The Kaggle run completed successfully offline on CPU and produced a validated `submission.csv`. The user reports a public score of **0.67**, identical to Submission 1 — no improvement. Extra decimal places were not recorded.
+- Local registry evidence had predicted a gain of about +0.015 C-index over the Submission 1 model family (0.6270-0.6288 vs 0.6122). That gain did not move the public leaderboard.
+- The public score is a stratified 35% aggregate over registry and trial patients, while local validation measures registry patients only. The unchanged score is consistent with limited trial-stratum improvement, public-leaderboard noise, or a combination.
+- Two structurally different models (penalized Cox vs depth-2 boosting, local component Spearman 0.84) produced the same public score, suggesting the bottleneck is not model choice alone.
+- Slot 2 is consumed without improvement. Submission 1 (0.67) remains the known best. Slot 3 (frozen blend) is held.
+- Next, a thorough research phase to identify what limits the score and which changes are evidence-backed, before any further submission.
