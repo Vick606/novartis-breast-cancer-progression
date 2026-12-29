@@ -1,0 +1,24 @@
+[project]
+name = "breast-cancer"
+version = "0.1.0"
+requires-python = ">=3.14.7,<3.15"
+dependencies = [
+    "catboost>=1.2.10",
+    "lifelines>=0.30.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "optuna>=5.1.0",
+    "pandas>=3.1.2",
+    "polars>=2.2.0",
+    "scipy>=1.18.1",
+    "shap>=0.54.1",
+    "xgboost>=3.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

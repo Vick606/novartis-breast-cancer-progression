@@ -1,0 +1,27 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Competition data and generated patient-level artifacts
+novartis-breastcancer/
+outputs/
+experiments/
+*.csv
+*.parquet
+*.pkl
+*.joblib
+
+# Downloaded papers and competition text
+sources/
+1-overview.txt
+2-Dataset-Description.txt
+
+# Working notebooks may contain patient-level outputs. Review and sanitize before publishing.
+/*.ipynb
+notebooks/*.ipynb
+kaggle/*.ipynb
+kaggle/*_cells.md
