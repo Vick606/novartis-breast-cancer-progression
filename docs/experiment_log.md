@@ -49,4 +49,14 @@ The fixed longitudinal-plus-prior model was the leading simple candidate on thes
 
 The experiments reused the same registry patients, and earlier results informed later feature choices. Differences are exploratory. Repeated splits do not provide independent samples, and the study-specific competition score cannot be estimated locally from registry labels alone.
 
-The offline Cox submission later received a reported public score of 0.67. The public score and local validation use different evaluation populations.
+Public leaderboard scores and local validation use different evaluation populations.
+
+## Submission 01 — Offline Cox baseline
+
+**Decision** — Use the fixed-penalty longitudinal-plus-prior Cox model as the first Kaggle baseline.
+
+The notebook used SciPy optimization with an L2 penalty of 1.0 and Efron handling of tied events. Preprocessing was fitted on the training patients. The successful offline CPU run produced a validated `submission.csv` and a reported public score of **0.67**.
+
+The initial lifelines installation failed during the offline dependency build. The SciPy implementation removed that dependency and closely matched the earlier predictions on the six visible placeholders. Agreement on those placeholders is a limited check, not evidence of hidden-cohort performance.
+
+**Next question** — Can a compact clinical feature set improve ranking across study settings? Registry validation can guide comparisons, while trial performance remains unknown locally.
