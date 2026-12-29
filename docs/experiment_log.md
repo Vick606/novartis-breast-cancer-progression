@@ -143,3 +143,15 @@ The compact panel excluded questionnaires. Cox used fixed penalty 1.0. Blends co
 Mean component Spearman correlation was 0.844. Both blend weights beat XGBoost alone on the mean and on prior-masked scores, and each blend was at least as good as XGBoost alone on every seed. The 50/50 weight had the larger mean gain; the 75/25 weight won more individual folds. The difference between the two blend weights is within noise.
 
 All 60 fold scores were finite and the three local OOF rank files contained matching patient IDs. The blend gain is small, the splits reuse registry patients, and masking cannot establish trial performance. A frozen weight must be chosen before any Kaggle use, or the blend slot held.
+
+## Submission 2 — XGBoost survival boosting
+
+**Decision** — Use shallow XGBoost `survival:cox` (250 rounds, depth 2, fixed Phase 14 parameters) on the 28-predictor compact panel without questionnaires as the second Kaggle candidate.
+
+Notebook reference — `16_submission_02_xgboost.ipynb` (local working copy; committed run on Kaggle).
+
+Local validation supported the candidate: mean registry C-index 0.6288 (seeds 21/202/777) and 0.6270 (fresh seeds 31/404/909), beating compact Cox on 14 of 15 matched folds. Prior-masked scores were 0.6184 and 0.6165.
+
+The offline Kaggle run completed without lifelines and produced a validated `submission.csv`. The reported public score was **0.67, identical to Submission 1**. The +0.015 registry improvement did not translate into a public-leaderboard improvement.
+
+The public leaderboard is a stratified 35% aggregate across registry and trial patients, so registry-only gains need not move it. Two structurally different models producing the same score suggests the bottleneck is not model choice alone. Trial-stratum performance remains unmeasured locally. A research phase is required before any further submission slot is used.
