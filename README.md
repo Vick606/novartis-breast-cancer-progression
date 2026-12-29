@@ -52,6 +52,7 @@ Obtain the data from the competition after accepting its rules and place the dow
 
 - [Competition brief](docs/competition.md)
 - [Data pipeline](docs/data_pipeline.md)
+- [Data audit](docs/data_audit.md)
 - [Methodology](docs/methodology.md)
 - [Research review](docs/research_review.md)
 - [Findings and limitations](docs/findings.md)
