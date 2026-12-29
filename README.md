@@ -57,6 +57,7 @@ Obtain the data from the competition after accepting its rules and place the dow
 - [Feature engineering](docs/feature_engineering.md)
 - [Feature coverage](docs/feature_coverage.md)
 - [Survival evaluation](docs/survival_evaluation.md)
+- [Experiment log](docs/experiment_log.md)
 - [Methodology](docs/methodology.md)
 - [Research review](docs/research_review.md)
 - [Findings and limitations](docs/findings.md)

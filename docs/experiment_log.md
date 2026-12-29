@@ -1,0 +1,52 @@
+# Experiment log
+
+## Phase 5 — Repeated baseline comparison
+
+**Question** — How do penalized Cox and CatBoost survival models compare across clinical feature sets?
+
+Five-fold patient-level validation was repeated with seeds 42, 123 and 2026. Each configuration used the same splits and training-fold preprocessing. The table reports the mean of the three seed-level fold means.
+
+| Configuration | Mean registry C-index |
+|---|---:|
+| Cox, extended compact | 0.6084 |
+| Cox, longitudinal | 0.6031 |
+| Cox, baseline | 0.5989 |
+| CatBoost, extended compact | 0.5959 |
+| CatBoost, longitudinal | 0.5888 |
+| CatBoost, baseline | 0.5824 |
+
+The extended Cox configuration led on these splits. This supported further feature ablation and regularization experiments.
+
+## Phase 7 — Feature ablation
+
+**Question** — Which extended features contribute to registry ranking?
+
+| Cox configuration | Mean registry C-index |
+|---|---:|
+| Full compact | 0.6084 |
+| Without safety and history counts | 0.6086 |
+| Without ECG | 0.6081 |
+| Without prior treatment | 0.6025 |
+| Longitudinal only | 0.6031 |
+
+These comparisons used the original Cox penalty of 0.1. Masking prior-treatment features in validation reduced the full model's mean to 0.5984. The results motivated a closer look at prior-treatment availability.
+
+## Phase 9 — Penalty follow-up
+
+**Question** — Does stronger regularization or nested penalty selection improve the Cox baseline?
+
+Two repeated five-fold splits compared a fixed penalty of 1.0 with penalties selected in inner folds.
+
+| Feature set | Fixed penalty | Nested tuning | Fixed, prior masked |
+|---|---:|---:|---:|
+| Longitudinal plus prior | 0.6122 | 0.6087 | 0.6039 |
+| Full compact | 0.6114 | 0.6098 | 0.6032 |
+| Longitudinal only | 0.6059 | 0.6051 | 0.6059 |
+
+The fixed longitudinal-plus-prior model was the leading simple candidate on these registry splits. Masking prior features at validation reduced its score. This does not establish how the model performs on trial patients.
+
+## Interpretation
+
+The experiments reused the same registry patients, and earlier results informed later feature choices. Differences are exploratory. Repeated splits do not provide independent samples, and the study-specific competition score cannot be estimated locally from registry labels alone.
+
+The offline Cox submission later received a reported public score of 0.67. The public score and local validation use different evaluation populations.
