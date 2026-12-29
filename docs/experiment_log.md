@@ -124,3 +124,22 @@ XGBoost used the `survival:cox` objective, depth 2, learning rate 0.03 and fixed
 The 250-round checkpoint exceeded compact Cox by 0.0081 on average. It exceeded the 500-round checkpoint by only 0.0005 and won 8 of 15 paired folds. Both checkpoints merit consideration in a fixed-blend comparison.
 
 All 60 fold/configuration scores were finite. The three local OOF files contained matching patient IDs and finite predictions. Repeated registry splits cannot establish trial performance. The checkpoints were compared on the same folds, so selecting one introduces some optimism.
+
+## Phase 15 — Fixed rank blends
+
+Notebook reference — `15_rank_blend_validation.ipynb` (local working notebook).
+
+**Question** — Does a fixed rank blend of compact Cox and 250-round XGBoost improve registry ranking over either component?
+
+The compact panel excluded questionnaires. Cox used fixed penalty 1.0. Blends combined within-fold percentile ranks with frozen XGBoost weights of 0, 0.5, 0.75 and 1.0 on three fresh five-fold splits (seeds 31, 404, 909).
+
+| XGBoost weight | Mean registry C-index | Prior masked C-index | Wins vs XGBoost alone |
+|---|---:|---:|---:|
+| 0.00 (Cox only) | 0.6230 | 0.6147 | 5/15 |
+| 0.50 | 0.6297 | 0.6204 | 10/15 |
+| 0.75 | 0.6292 | 0.6195 | 12/15 |
+| 1.00 (XGBoost only) | 0.6270 | 0.6165 | — |
+
+Mean component Spearman correlation was 0.844. Both blend weights beat XGBoost alone on the mean and on prior-masked scores, and each blend was at least as good as XGBoost alone on every seed. The 50/50 weight had the larger mean gain; the 75/25 weight won more individual folds. The difference between the two blend weights is within noise.
+
+All 60 fold scores were finite and the three local OOF rank files contained matching patient IDs. The blend gain is small, the splits reuse registry patients, and masking cannot establish trial performance. A frozen weight must be chosen before any Kaggle use, or the blend slot held.
