@@ -14,7 +14,7 @@ Can early clinical characteristics and treatment history rank patients by their 
 - Built reproducible longitudinal and prior-treatment summaries with pandas and Polars.
 - Compared penalized Cox and CatBoost survival baselines with patient-level validation.
 - Evaluated feature ablations, missing-prior sensitivity and Cox regularization.
-- Produced an offline Kaggle submission using a SciPy-based penalized Cox model.
+- Produced two offline Kaggle submissions: a SciPy-based penalized Cox model (public 0.67) and shallow XGBoost survival boosting (public 0.67, no improvement).
 
 ## Results
 
@@ -22,6 +22,7 @@ Can early clinical characteristics and treatment history rank patients by their 
 |---|---:|---|
 | Fixed-penalty Cox, Phase 9 | 0.6122 | Mean registry validation C-index across two repeated five-fold splits |
 | Submission 01 | 0.67 | Public Kaggle score reported by the participant |
+| Submission 02 (XGBoost) | 0.67 | Public Kaggle score reported by the participant; no improvement over Submission 01 |
 
 The scores use different populations and are not directly comparable. Repeated validation reuses patients, and feature choices were informed by earlier experiments. Trial performance remains unknown locally.
 
