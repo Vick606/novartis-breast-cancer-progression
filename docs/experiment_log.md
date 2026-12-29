@@ -88,3 +88,22 @@ Five configurations were evaluated on the same five-fold splits across three see
 Compact exceeded its no-staging-day ablation on 14 of 15 folds, with a mean paired gain of 0.0053. The no-questionnaire panel had the highest mean but beat compact on only 6 of 15 folds. One fold contributed a difference of 0.0364.
 
 The next check uses fresh split assignments to test staging-day and questionnaire choices. The same patients are reused, and masking cannot establish performance in the clinical-trial cohort.
+
+## Phase 13 — Staging and questionnaire stability
+
+Notebook reference — `13_staging_qol_stability.ipynb` (local working notebook).
+
+Six configurations were evaluated across five folds and three new seeds. All 90 fits completed. The table reports mean registry fold C-index.
+
+| Configuration | Mean C-index | Prior masked C-index |
+|---|---:|---:|
+| Compact without questionnaires | 0.6229 | 0.6158 |
+| Compact | 0.6200 | 0.6115 |
+| Baseline plus staging day | 0.6184 | 0.6106 |
+| Compact without questionnaires or staging day | 0.6174 | 0.6103 |
+| Compact without staging day | 0.6145 | 0.6070 |
+| Baseline | 0.6134 | 0.6053 |
+
+Adding staging day to baseline improved 13 of 15 matched folds, with a mean gain of 0.0050. In the compact panel, staging day improved 14 of 15 folds with and without questionnaires. Removing questionnaires improved 8 of 15 folds, with a mean gain of 0.0029.
+
+The compact panel without questionnaires is a candidate for further comparison. These splits reuse the registry patients and cannot establish trial performance. The next experiment compares survival boosting with Cox on matched folds.
