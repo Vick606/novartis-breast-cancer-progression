@@ -1,5 +1,7 @@
 # Novartis breast cancer progression prediction — findings summary
 
+> **Update (29 December 2026):** This summary covers Phases 1-9. Later work validated a compact clinical panel with staging day (Phases 11-13), shallow XGBoost survival boosting that outperformed Cox locally (0.6288 registry C-index, Phase 14) and fixed rank blends (Phase 15). Submission 2 (XGBoost) scored **0.67** on the public leaderboard — no improvement over Submission 1. Current records: `PROGRESS.md` and `docs/experiment_log.md`.
+
 ## Executive summary
 
 The strongest simple candidate so far is a penalized Cox model using clinical, longitudinal and prior-treatment features with a fixed penalty of 1.0. It achieved a mean observational validation C-index of **0.6122** across two split seeds in Phase 9. The longitudinal-only fallback scored **0.6059**. The hidden clinical-trial cohort remains unvalidated.
