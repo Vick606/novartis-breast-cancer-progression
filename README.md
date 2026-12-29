@@ -55,6 +55,7 @@ Obtain the data from the competition after accepting its rules and place the dow
 - [Data audit](docs/data_audit.md)
 - [Missingness and coding](docs/missingness.md)
 - [Feature engineering](docs/feature_engineering.md)
+- [Feature coverage](docs/feature_coverage.md)
 - [Methodology](docs/methodology.md)
 - [Research review](docs/research_review.md)
 - [Findings and limitations](docs/findings.md)
