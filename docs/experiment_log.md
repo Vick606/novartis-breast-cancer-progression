@@ -107,3 +107,20 @@ Six configurations were evaluated across five folds and three new seeds. All 90 
 Adding staging day to baseline improved 13 of 15 matched folds, with a mean gain of 0.0050. In the compact panel, staging day improved 14 of 15 folds with and without questionnaires. Removing questionnaires improved 8 of 15 folds, with a mean gain of 0.0029.
 
 The compact panel without questionnaires is a candidate for further comparison. These splits reuse the registry patients and cannot establish trial performance. The next experiment compares survival boosting with Cox on matched folds.
+
+## Phase 14 — Survival boosting
+
+Notebook reference — `14_survival_boosting.ipynb` (local working notebook).
+
+XGBoost used the `survival:cox` objective, depth 2, learning rate 0.03 and fixed checkpoints of 250 and 500 rounds. The compact panel excluded questionnaires. Cox and boosting were evaluated on the same five-fold splits across three seeds.
+
+| Configuration | Mean registry C-index | Prior masked C-index | Wins vs compact Cox |
+|---|---:|---:|---:|
+| Original Cox | 0.6137 | 0.6040 | 3/15 |
+| Compact Cox | 0.6207 | 0.6102 | — |
+| XGBoost, 250 rounds | 0.6288 | 0.6184 | 14/15 |
+| XGBoost, 500 rounds | 0.6283 | 0.6183 | 13/15 |
+
+The 250-round checkpoint exceeded compact Cox by 0.0081 on average. It exceeded the 500-round checkpoint by only 0.0005 and won 8 of 15 paired folds. Both checkpoints merit consideration in a fixed-blend comparison.
+
+All 60 fold/configuration scores were finite. The three local OOF files contained matching patient IDs and finite predictions. Repeated registry splits cannot establish trial performance. The checkpoints were compared on the same folds, so selecting one introduces some optimism.
