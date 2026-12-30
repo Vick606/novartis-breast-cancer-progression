@@ -360,3 +360,11 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Descriptive nuance: the pair logistic beat the anchor on 10 of 15 folds while blend_pe won 13 of 15; the mean edge is carried by larger wins on some folds.
 - Submission 3 candidate: the pair logistic alone on the P28D panel (116 predictors, balanced l2 0.30). It is deterministic and uses only numpy, scipy, scikit-learn and polars — the simplest offline Kaggle candidate to date.
 - Selection on reused registry patients cannot establish trial performance; the masked, stress and pseudo-trial axes are local proxies, not measurements.
+
+## Submission 3 review — balanced pair logistic
+
+- The Kaggle run completed successfully offline on CPU with the deterministic model and produced a validated `submission.csv`. The user reports the public score is again **0.67** — the third consecutive identical public score.
+- Local evidence had predicted +0.014 registry C over the Submission 2 anchor (0.6428 vs 0.6288 on fresh seeds under the prespecified rule). The public board did not move.
+- Three structurally different submissions (SciPy penalized Cox, XGBoost boosting, pairwise logistic) with local registry C ranging 0.6122 → 0.6428 all printed 0.67. The two-decimal stratified public aggregate (35% subset, half trial patients) appears insensitive to registry-only gains of this size; the trial stratum is the plausible bottleneck and cannot be measured locally.
+- The self-imposed three-slot discipline is exhausted. The 0.67 public score is the recorded competition result; the local validation artifacts remain the primary research output.
+- Options for further work, none guaranteed: a reversed-order probe to decompose our own public score into registry and trial halves (costs one submission of the daily allowance), study of the trial-transfer choices in the 0.71-0.73 public recipes, or completing the portfolio as is. Awaiting the user's direction.
