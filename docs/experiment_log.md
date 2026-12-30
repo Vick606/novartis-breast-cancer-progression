@@ -238,3 +238,20 @@ Fresh seeds 11, 211 and 311; 75 fold/member scores; gates fixed before running (
 No candidate passed; the slot is held and the decision is recorded in `decision.json`. SurvivalPFN was the weakest member tested in any phase despite genuine disagreement (Spearman 0.71-0.72 with the pair logistic); removing the ECOG maximum cost almost nothing on registry (−0.0017), which makes the schedule-invariant panel cheap insurance if a future trial-facing judgment ever needs it, though no local evidence supports a trial benefit. Measurement correction applied: the Phase 16-17 `stress_c` axis is relabeled `cr_c`; the visit-inflation shift was inert for panels excluding n_days and TOTALS columns.
 
 Limitations: reused registry patients; SurvivalPFN received median-imputed raw values without one-hot or scaling, and its published trial usage cannot be replicated here; trial performance remains unmeasured.
+
+## Phase 19 — Kernel pairwise replication (independent-model experiment)
+
+Notebook reference — `19_kernel_pairwise.ipynb` (local working notebook; experiment run under the independent model's mission).
+
+**Question** — Does a faithfully scoped kernel/Nyström pairwise ranker beat the pair-logistic anchor on P28D under prespecified gates?
+
+Fresh seeds 19, 1907 and 2607; 30 paired fits (anchor + kernel per fold); gates frozen before fitting: mean paired plain gain at least +0.003, positive in at least 2 of 3 seed families, masked-prior delta at least −0.002, cr delta at least −0.005. A numerical gradient check passed before fitting (max error 8.3e-11). The first run failed on a masking assignment (pandas 3 dtype strictness; error-log E5 extension); the fix touched no prespecified setting.
+
+| Member | Registry C | Prior-masked C | cr C | Pseudo-trial C |
+|---|---:|---:|---:|---:|
+| Anchor: pair logistic, P28D | 0.6443 | 0.6260 | 0.6539 | 0.6472 |
+| Kernel: Nystroem-RBF + pair logistic, P28D | 0.6121 | 0.6007 | 0.6128 | 0.6131 |
+
+The kernel lost on every axis: mean paired gain −0.0321, 0/3 seed families positive, component Spearman 0.709. All four gates failed and the blend was not evaluated. Decision: hold, saved to `decision.json`.
+
+The community's documented +0.0109 kernel gain was kernel over ridge Cox; the anchor here is already a pairwise model, so the replication tested a contrast the project had passed. Limitations: reused registry patients; Nystroem hyperparameters fixed at published defaults without tuning (per prespecification); trial effects unmeasurable.
