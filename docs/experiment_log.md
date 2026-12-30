@@ -155,3 +155,26 @@ Local validation supported the candidate: mean registry C-index 0.6288 (seeds 21
 The offline Kaggle run completed without lifelines and produced a validated `submission.csv`. The reported public score was **0.67, identical to Submission 1**. The +0.015 registry improvement did not translate into a public-leaderboard improvement.
 
 The public leaderboard is a stratified 35% aggregate across registry and trial patients, so registry-only gains need not move it. Two structurally different models producing the same score suggests the bottleneck is not model choice alone. Trial-stratum performance remains unmeasured locally. A research phase is required before any further submission slot is used.
+
+## Phase 16 — Diverse ranker lab
+
+Notebook reference — `16_ranker_lab.ipynb` (local working notebook). Evidence base — `docs/community_evidence.md`.
+
+**Question** — Do diverse ranker families and the domain-feature extension improve registry ranking, and does an equal-weight blend hold under prior masking?
+
+Event x follow-up-quartile stratified five-fold splits on fresh seeds 77, 333 and 888, with training-fold preprocessing. Each fold was scored four ways: plain C, prior-masked C (57 panel columns), stress C (complete-record patients under protocol-like visit counts) and pseudo-trial C (entry-eligible patients). The pair engine reproduced the documented 424,721 comparable pairs and matched the competition scorer to 1e-9.
+
+| Member | Registry C | Prior-masked C | Stress C | Pseudo-trial C | Wins vs anchor |
+|---|---:|---:|---:|---:|---:|
+| Anchor: XGBoost depth-2, P28 (Submission 2 config) | 0.6219 | 0.6164 | 0.6277 | 0.6244 | — |
+| XGBoost depth-2, P28D | 0.6351 | 0.5949 | 0.6459 | 0.6407 | 12/15 |
+| XGBoost stumps, P28D | 0.6331 | 0.5979 | 0.6458 | 0.6400 | 12/15 |
+| Balanced pair logistic, P28D | 0.6402 | 0.6223 | 0.6498 | 0.6428 | 13/15 |
+| ETMart martingale trees, P28D | 0.6253 | 0.6061 | 0.6410 | 0.6304 | 9/15 |
+| ByDay horizon classifiers, P28D | 0.6298 | 0.5965 | 0.6330 | 0.6359 | 11/15 |
+| Equal-weight blend, 5 members | 0.6412 | 0.6111 | — | — | 14/15 |
+| Equal-weight blend, 4 members | 0.6414 | 0.6138 | — | — | 13/15 |
+
+Domain features added +0.0133 paired over the anchor (12/15 folds), above the documented +0.0060. The documented stumps advantage over depth-2 did not replicate on these settings (−0.002, 6/15). QoL composites were neutral (−0.001, 6/15) and the arm was dropped. Prespecified gates: disagreement passed (mean Spearman vs anchor 0.790–0.825), the blend beat the anchor on plain C, but the blend failed the prior-masked gate (0.6111 vs 0.6164) because domain-panel tree members lose 0.033–0.040 masked while the pair logistic loses 0.018 and beats the anchor masked.
+
+Limitations: reused registry patients; member and feature choices informed by the community memo; masking is a sensitivity test and cannot establish trial performance. Stress and pseudo-trial scores imitate the trial cohort without measuring it.
