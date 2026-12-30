@@ -1,5 +1,11 @@
 # Novartis breast cancer — improvement plan for 29 December 2026
 
+## Status after Phase 18 (30 December 2026)
+
+- The trial-transfer candidates (schedule-invariant panel, SurvivalPFN membership, and their blends) all failed the prespecified Phase 18 gates on fresh seeds 11/211/311. **The slot is held.**
+- The locally testable trial-transfer hypothesis space is exhausted; the domain-feature extension in the anchor remains the only confirmed lever (+0.0133, Phase 16).
+- Recommendation: complete the portfolio; no further submission without evidence that clears a gate.
+
 ## Probe result — score decomposition (30 December 2026)
 
 - The registry-reversed probe of Submission 3 printed **0.53** → **registry C 0.64, trial C 0.70** (±0.01 on the two-decimal board).
