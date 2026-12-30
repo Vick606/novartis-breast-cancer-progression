@@ -218,3 +218,23 @@ The registry-reversed probe of the deterministic Submission 3 model printed 0.53
 - trial C = 0.67 + 0.53 - 0.5 = 0.70 (±0.01)
 
 Findings: the local registry harness estimated the hidden-test registry half within 0.01 (0.6428 local); the trial stratum carries the larger gap to the published 0.71-0.73 cluster; and the local stress and pseudo-trial proxies under-estimated the actual trial C (0.6511 / 0.6457 vs 0.70), consistent with trial patients being easier to rank than the proxies suggested. The probe consumed one of the day's three submission slots; the kept board entry is the normal Submission 3 version.
+
+## Phase 18 — Trial-transfer validation
+
+Notebook reference — `18_trial_transfer.ipynb` (local working notebook).
+
+**Question** — Do a schedule-invariant panel variant, SurvivalPFN membership, or equal-weight blends containing them beat the prespecified gates against the pair-logistic anchor?
+
+Fresh seeds 11, 211 and 311; 75 fold/member scores; gates fixed before running (plain and masked at or above the anchor; complete-records C within 0.005; a blend preferred over the best single member only with mean Spearman at most 0.88 and plain C at least the single member's). The SurvivalPFN checkpoint was SHA-256 verified before any fit.
+
+| Member | Registry C | Prior-masked C | cr C | Pseudo-trial C | Wins vs anchor |
+|---|---:|---:|---:|---:|---:|
+| Anchor: pair logistic, P28D | 0.6463 | 0.6274 | 0.6557 | 0.6493 | — |
+| Pair logistic, P28DS (ECOG max removed) | 0.6447 | 0.6262 | 0.6530 | 0.6481 | 2/15 |
+| Blend pairlogit + PFN | 0.6375 | 0.6102 | 0.6445 | 0.6407 | 3/15 |
+| Blend pairlogit + P28DS + PFN | 0.6424 | 0.6203 | 0.6498 | 0.6458 | 4/15 |
+| SurvivalPFN, P28D | 0.6090 | 0.5705 | 0.6122 | 0.6126 | 0/15 |
+
+No candidate passed; the slot is held and the decision is recorded in `decision.json`. SurvivalPFN was the weakest member tested in any phase despite genuine disagreement (Spearman 0.71-0.72 with the pair logistic); removing the ECOG maximum cost almost nothing on registry (−0.0017), which makes the schedule-invariant panel cheap insurance if a future trial-facing judgment ever needs it, though no local evidence supports a trial benefit. Measurement correction applied: the Phase 16-17 `stress_c` axis is relabeled `cr_c`; the visit-inflation shift was inert for panels excluding n_days and TOTALS columns.
+
+Limitations: reused registry patients; SurvivalPFN received median-imputed raw values without one-hot or scaling, and its published trial usage cannot be replicated here; trial performance remains unmeasured.
