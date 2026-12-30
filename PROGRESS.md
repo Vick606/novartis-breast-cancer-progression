@@ -368,3 +368,12 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Three structurally different submissions (SciPy penalized Cox, XGBoost boosting, pairwise logistic) with local registry C ranging 0.6122 → 0.6428 all printed 0.67. The two-decimal stratified public aggregate (35% subset, half trial patients) appears insensitive to registry-only gains of this size; the trial stratum is the plausible bottleneck and cannot be measured locally.
 - The self-imposed three-slot discipline is exhausted. The 0.67 public score is the recorded competition result; the local validation artifacts remain the primary research output.
 - Options for further work, none guaranteed: a reversed-order probe to decompose our own public score into registry and trial halves (costs one submission of the daily allowance), study of the trial-transfer choices in the 0.71-0.73 public recipes, or completing the portfolio as is. Awaiting the user's direction.
+
+## Probe results — score decomposition
+
+- The registry-reversed probe of the Submission 3 pipeline printed **0.53** on the public board. The downloaded committed run is stored at `kaggle/probe-score-decomposition.ipynb` (gitignored); its saved outputs show a clean run with registry 3 / trial 3 placeholders detected and a validated 6-row submission.
+- With Submission 3's 0.67: registry C = 0.67 - 0.53 + 0.5 = **0.64** and trial C = 0.67 + 0.53 - 0.5 = **0.70**, each within about 0.01 given the two-decimal board.
+- The local registry validation (0.6428 mean OOF C) matched the hidden-test registry half within 0.01 — the fold harness is an honest estimator of registry performance, and the stress (0.6511) and pseudo-trial (0.6457) proxies were conservative against the actual trial C of 0.70.
+- Against published references (Rank-1 decomposition: registry 0.66, trial 0.76), the trial stratum carries the larger gap (about 0.06 on trial C, about 0.03 on the aggregate) and the registry stratum the smaller one (about 0.02, about 0.01).
+- The normal Submission 3 version must be re-submitted so the board keeps the real entry; the probe consumed one of the day's three slots as a measurement.
+- Next: the decomposition indicates the trial-transfer arm. Candidate directions: study the trial-specific choices in the Apache-2.0 0.71-0.73 recipes (per-study components, trial feature menus without maxima, within-STUDYTYPE ranking), plus the locally measurable registry-side gains from richer visit-trajectory summaries. Trial changes are structural judgments; they cannot be validated locally.
