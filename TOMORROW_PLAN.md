@@ -1,5 +1,11 @@
 # Novartis breast cancer — improvement plan for 29 December 2026
 
+## Status after Submission 3 (30 December 2026)
+
+- Submission 3 (balanced pair logistic, selected by the prespecified Phase 17 rule) ran cleanly offline and scored **0.67** — the third consecutive identical public score.
+- Local registry validation improved from 0.6122 (Submission 1 family) to 0.6428 across three model families; the stratified public board did not move.
+- The self-imposed three-slot discipline is exhausted. Next direction — a reversed-order probe to decompose our own score, a trial-transfer study of the 0.71-0.73 public recipes, or portfolio completion — awaits the user's decision.
+
 ## Status after Submission 2 (29 December 2026)
 
 - Submission 2 (XGBoost-250, compact panel without questionnaires) ran cleanly offline and scored **0.67**, no improvement over Submission 1. Slot 2 is consumed.
