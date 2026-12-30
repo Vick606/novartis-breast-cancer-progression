@@ -19,6 +19,8 @@ Their own last version: printed 0.71 = **registry 0.66, trial 0.76**. Their line
 
 **Consequence for our target.** The metric is (C_reg + C_trial)/2. A score of 0.84 would require both strata >= 0.68 and, given the published trial ceiling (~0.76-0.78), a registry C of ~0.90+, which no public recipe approaches (registry fold C tops out near 0.65-0.68). The reported leader at 0.84 is inconsistent with all available evidence and must be re-verified. The realistic published ceiling is 0.72-0.73; our 0.67 leaves roughly +0.03-0.05 of evidenced headroom.
 
+**Our own decomposition (30 December 2026).** The registry-reversed probe of the Submission 3 pair logistic printed 0.53 against the normal 0.67, giving registry C 0.64 and trial C 0.70 (each ±0.01 on the two-decimal board). The trial stratum carries the larger gap to the published 0.71-0.73 cluster. The local registry harness (0.6428 mean OOF) matched the hidden-test registry half within 0.01 — direct evidence that repeated registry CV estimates the registry stratum honestly, and that the local stress and pseudo-trial proxies were conservative against the actual trial C.
+
 ## 2. The Rank-1 recipe (caoyupeng's blend, as re-implemented by prvsiyan)
 
 Seven public rankers, fitted on folds and on everybody, converted to normal scores, mixed with per-study shares:
