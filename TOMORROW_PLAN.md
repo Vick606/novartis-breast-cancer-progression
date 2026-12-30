@@ -1,5 +1,11 @@
 # Novartis breast cancer — improvement plan for 29 December 2026
 
+## Probe result — score decomposition (30 December 2026)
+
+- The registry-reversed probe of Submission 3 printed **0.53** → **registry C 0.64, trial C 0.70** (±0.01 on the two-decimal board).
+- The trial stratum carries the larger gap to the published 0.71-0.73 cluster; the local registry harness matched the hidden registry half within 0.01 (0.6428 vs 0.64).
+- Indicated next arm: trial-transfer study of the Apache-2.0 0.71-0.73 recipes, plus optionally the locally measurable registry-side trajectory features. Trial performance cannot be validated locally.
+
 ## Status after Submission 3 (30 December 2026)
 
 - Submission 3 (balanced pair logistic, selected by the prespecified Phase 17 rule) ran cleanly offline and scored **0.67** — the third consecutive identical public score.
