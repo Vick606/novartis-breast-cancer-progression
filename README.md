@@ -1,46 +1,100 @@
-# Breast Cancer Progression Prediction
+<div align="center">
 
-A research portfolio on survival ranking from clinical records collected through Day 99 of treatment. The project explores reproducible feature engineering, censored outcomes and generalization across observational and clinical-trial settings.
+# 🎗️ Breast Cancer Progression Prediction
 
-The work was developed for the [Novartis Breast Cancer Progression Prediction competition](https://www.kaggle.com/competitions/novartis-breastcancer). It is a research exercise and is not intended for clinical decisions.
+### Ranking risk of disease progression from the first 99 days of treatment
 
-## Research question
+*A research portfolio for the [Novartis Breast Cancer Progression Prediction](https://www.kaggle.com/competitions/novartis-breastcancer) competition — survival analysis, transfer-robust validation, and honest negative results.*
 
-Can early clinical characteristics and treatment history rank patients by their subsequent risk of disease progression? The competition evaluates concordance separately for registry and trial patients, weighting the two groups equally. The available training cohort contains registry patients only, making trial performance an important uncertainty.
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![uv](https://img.shields.io/badge/uv-locked%20environment-7C3AED?style=flat-square)](uv.lock)
+[![Polars](https://img.shields.io/badge/Polars-feature%20engineering-CD4910?style=flat-square&logo=polars&logoColor=white)]
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-preprocessing-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)]
+[![XGBoost](https://img.shields.io/badge/XGBoost-survival%20boosting-2E7D6B?style=flat-square)]
+[![SciPy](https://img.shields.io/badge/SciPy-pair%20logistic%20fit-8CAAE6?style=flat-square&logo=scipy&logoColor=white)]
+[![Status](https://img.shields.io/badge/status-research%20portfolio-lightgrey?style=flat-square)]
 
-## Work completed
+**Public Kaggle score 0.67** · three offline submissions · **best local registry validation C-index 0.6428** · **17 experiment phases** · **evidence-gated submission slots**
 
-- Audited patient-level and linked clinical tables and examined missingness.
-- Built reproducible longitudinal and prior-treatment summaries with pandas and Polars.
-- Compared penalized Cox and CatBoost survival baselines with patient-level validation.
-- Evaluated feature ablations, missing-prior sensitivity and Cox regularization.
-- Produced two offline Kaggle submissions: a SciPy-based penalized Cox model (public 0.67) and shallow XGBoost survival boosting (public 0.67, no improvement).
+</div>
 
-## Results
+---
 
-| Evaluation | Result | Scope |
+## 🧭 Research question
+
+> Can a patient's history plus their first 99 days on treatment rank them by risk of disease progression — and does that ranking survive the shift from an observational registry to a tightly controlled clinical trial?
+
+The competition scores the **mean of Harrell's C-index computed separately within each study stratum** (registry and trial, equal weight). Training contains **1,146 registry patients only** (606 progression events), so trial performance is a structural blind spot: every local number in this repository is a registry estimate, and the masking, stress and pseudo-trial axes are proxies — not measurements.
+
+## 📊 Results ledger
+
+| Evaluation | Score | Scope |
 |---|---:|---|
-| Fixed-penalty Cox, Phase 9 | 0.6122 | Mean registry validation C-index across two repeated five-fold splits |
-| Submission 01 | 0.67 | Public Kaggle score reported by the participant |
-| Submission 02 (XGBoost) | 0.67 | Public Kaggle score reported by the participant; no improvement over Submission 01 |
+| Fixed-penalty Cox (Phase 9) | 0.6122 | Mean registry validation C, two repeated five-fold seeds |
+| Balanced pair logistic (Phase 17) | **0.6428** | Mean registry validation C, three fresh seeds; also best on the prior-masked, stress and pseudo-trial axes |
+| Submission 01 — SciPy penalized Cox | 0.67 | Public leaderboard (participant-reported) |
+| Submission 02 — XGBoost `survival:cox` | 0.67 | Public leaderboard (participant-reported) |
+| Submission 03 — balanced pair logistic | 0.67 | Public leaderboard (participant-reported) |
 
-The scores use different populations and are not directly comparable. Repeated validation reuses patients, and feature choices were informed by earlier experiments. Trial performance remains unknown locally.
+> [!NOTE]
+> **The finding that matters.** Local registry ranking improved by roughly **+0.03 C-index across three structurally different model families**, yet the two-decimal stratified public aggregate printed **0.67 every time**. Leaderboard-decomposition arithmetic ([`docs/community_evidence.md`](docs/community_evidence.md)) bounds the trial stratum near 0.76 across all published work, implying the trial half — unmeasurable here — is the plausible bottleneck. The result is recorded as-is rather than chased.
 
-## Project map
+## 🔬 What's inside
 
-| Location | Purpose |
+- 🧬 **Transfer-disciplined feature panel** — 116 predictors (28 compact clinical + 88 domain extensions): faded therapy recency, liver-metastasis products, biology composites; visit counts and schedule features deliberately excluded as care-setting signals
+- ⚖️ **Prespecified decision rules** — candidates and gates fixed before runs; rule, candidate list and outcome persisted to `decision.json` (auditable pre-specification, no post-hoc gate changes)
+- 🔁 **Dual-engineering feature parity** — Polars and pandas pipelines verified equal to 1e-9 on raw values, IDs, nulls and features
+- 🎯 **Community recipe replication** — Apache-2.0 domain ideas and the balanced pairwise loss re-implemented locally; the pair enumeration reproduced the documented 424,721 comparable pairs and matched the competition scorer to 1e-9
+- 🛡️ **Transfer-robust validation** — prior-treatment masking, protocol-like stress shifts, pseudo-trial eligibility, event × follow-up-quartile folds
+- 📉 **Documented negative results** — the stumps-over-depth-2 gain did not replicate; QoL composites were neutral; the four-member blend failed the masking gate on two independent split families
+- 🛠️ **Operational error log** — eight environment and framework failures with root causes and prevention rules ([`docs/error_log.md`](docs/error_log.md))
+
+## 🧪 Pipeline
+
+```mermaid
+flowchart LR
+    A["Raw CSVs<br/>(unchanged)"] --> B["Data audit &<br/>missingness rules"]
+    B --> C["Polars feature builder<br/>(pandas parity ≤ 1e-9)"]
+    C --> D["Fold-safe preprocessing<br/>encode · impute · scale"]
+    D --> E["Survival rankers<br/>Cox · XGBoost · pair logistic"]
+    E --> F["Repeated CV + masking<br/>+ stress / pseudo-trial"]
+    F --> G["Offline Kaggle notebooks<br/>deterministic, no internet"]
+```
+
+## 🛠️ Tech stack
+
+| Layer | Tools | Role in this project |
+|---|---|---|
+| Environment | Python 3.14, [uv](https://docs.astral.sh/uv/) (locked) | Reproducible project virtual environment |
+| Data engineering | **Polars**, pandas, NumPy | Feature construction with verified dual-engineering parity |
+| Modeling & optimization | **SciPy** (L-BFGS-B), **scikit-learn**, **XGBoost** | Balanced pair logistic (final submission model); fold-safe preprocessing; survival boosting experiments |
+| Survival metrics & baselines | **lifelines** (local validation), SciPy Cox (Kaggle) | Competition Harrell's C-index; penalized Cox baselines |
+| Evaluated, not adopted | CatBoost | Lost to XGBoost and Cox in the Phase 5 comparisons |
+| Dev tools | pytest, ruff, Jupyter | Test scaffold, linting, phase notebooks |
+
+## 🧭 Validation discipline
+
+- Fold-safe preprocessing — encoding, imputation, scaling and constant removal fitted inside training folds only
+- Three split families for candidate decisions; fresh unused seeds for the final selection
+- Every candidate scored four ways: plain C, prior-masked C, stress C, pseudo-trial C
+- Submission slots spent only when prespecified local gates pass; the known best (0.67) stays protected because Kaggle re-submission covers regressions
+- Kaggle artifacts run offline, CPU-only, deterministic, with dynamic test sizes and output validation
+
+## 📁 Project map
+
+| Location | Contents |
 |---|---|
-| `src/` | Data loading, feature engineering, modeling and validation helpers |
-| `notebooks/` | Phase-by-phase research notebooks, reviewed before publication |
-| `kaggle/` | Offline submission materials |
-| `docs/` | Research methodology, findings and roadmap |
-| `pyproject.toml`, `uv.lock` | Python environment and dependency lock |
+| `src/` | Data loading, feature engineering, domain extensions, rankers, validation harness |
+| `notebooks/` | Phase-by-phase research notebooks (local; unpublished pending sharing review) |
+| `kaggle/` | Offline submission notebooks and copy-paste guides (local) |
+| `docs/` | Methodology, findings, experiment log, community evidence, error log, roadmap |
+| `experiments/` | Local validation artifacts — scores, OOF predictions, decision records (gitignored) |
+| `pyproject.toml`, `uv.lock` | Environment and dependency lock |
 
-Some working files remain local until their contents and competition sharing terms have been reviewed.
+<details>
+<summary>🚀 <b>Reproduce locally</b></summary>
 
-## Reproduce locally
-
-Install [uv](https://docs.astral.sh/uv/) and run from the project root.
+Install [uv](https://docs.astral.sh/uv/) and run from the project root:
 
 ```powershell
 uv sync --locked
@@ -49,21 +103,40 @@ uv sync --locked
 
 Obtain the data from the competition after accepting its rules and place the downloaded files under `novartis-breastcancer/`. The repository does not redistribute the dataset. Notebook execution uses the project environment and the local data directory.
 
-## Research documentation
+</details>
 
-- [Competition brief](docs/competition.md)
-- [Data pipeline](docs/data_pipeline.md)
-- [Data audit](docs/data_audit.md)
-- [Missingness and coding](docs/missingness.md)
-- [Feature engineering](docs/feature_engineering.md)
-- [Feature coverage](docs/feature_coverage.md)
-- [Survival evaluation](docs/survival_evaluation.md)
-- [Experiment log](docs/experiment_log.md)
-- [Methodology](docs/methodology.md)
-- [Research review](docs/research_review.md)
-- [Findings and limitations](docs/findings.md)
-- [Research roadmap](docs/roadmap.md)
+<details>
+<summary>📚 <b>Research documentation</b></summary>
 
-## Attribution
+| Document | Contents |
+|---|---|
+| [`docs/competition.md`](docs/competition.md) | Competition brief and evaluation |
+| [`docs/data_pipeline.md`](docs/data_pipeline.md) | Data pipeline |
+| [`docs/data_audit.md`](docs/data_audit.md) | Data audit |
+| [`docs/missingness.md`](docs/missingness.md) | Missingness and coding |
+| [`docs/feature_engineering.md`](docs/feature_engineering.md) | Feature engineering |
+| [`docs/feature_coverage.md`](docs/feature_coverage.md) | Feature coverage |
+| [`docs/survival_evaluation.md`](docs/survival_evaluation.md) | Survival evaluation |
+| [`docs/experiment_log.md`](docs/experiment_log.md) | Experiment log |
+| [`docs/methodology.md`](docs/methodology.md) | Methodology |
+| [`docs/research_review.md`](docs/research_review.md) | Research review |
+| [`docs/findings.md`](docs/findings.md) | Findings and limitations |
+| [`docs/roadmap.md`](docs/roadmap.md) | Research roadmap |
+| [`docs/community_evidence.md`](docs/community_evidence.md) | Leaderboard decomposition and Rank-1 recipe analysis |
+| [`docs/error_log.md`](docs/error_log.md) | Error log and prevention rules |
 
-The competition and its data are provided by Novartis through Kaggle. Research references and related public work are credited in the research review. Third-party papers and competition data are excluded from this repository.
+</details>
+
+## ⚖️ Limitations & attribution
+
+**Limitations** — This is a ranking exercise for a competition; it is not meant for decisions about anyone's care. No training patient is from the trial cohort, so trial performance cannot be measured locally. Feature and model choices were informed by earlier experiments on the same registry patients; reported validation is exploratory.
+
+**Attribution** — The competition and data are provided by Novartis through Kaggle. Community domain ideas and recipes re-implemented here are from caoyupeng, prvsiyan, kalidenaiarys, Roman M, AlekseiProvorov, Malyshev Danil and goodpjw2008 (all public under Apache 2.0, credited in [`docs/community_evidence.md`](docs/community_evidence.md)). Methodology references: TRIPOD+AI, PROBAST+AI and BMJ clinical-prediction guidance — see [`docs/research_review.md`](docs/research_review.md).
+
+---
+
+<div align="center">
+
+*Research in progress — competition entry deadline 2027-03-11, final submission 2027-03-18.*
+
+</div>
