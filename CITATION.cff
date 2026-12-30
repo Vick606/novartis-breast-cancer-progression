@@ -1,0 +1,45 @@
+# This CITATION.cff file makes the repository citable from GitHub's
+# "Cite this repository" button. REPLACE the two bracketed placeholders
+# (author name and repository URL) before committing, and set the license
+# field once the LICENSE decision is made.
+cff-version: 1.2.0
+message: "If you use this research portfolio, please cite it as below."
+title: >-
+  Breast Cancer Progression Prediction: a research portfolio for the
+  Novartis Kaggle competition
+abstract: >-
+  Reproducible survival-ranking research built for the Novartis Breast
+  Cancer Progression Prediction competition: deterministic Polars feature
+  engineering with pandas parity, fold-safe preprocessing, prespecified
+  gated validation across nineteen phases, leaderboard decomposition by
+  reversed-order probe, and three offline Kaggle submissions. Registry-only
+  training labels make the trial stratum unmeasurable locally; all local
+  figures are documented as exploratory estimates.
+type: software
+license: "Apache-2.0"   # TODO: align with the final LICENSE decision
+authors:
+  - name: "[REPLACE: your full name]"
+    # Optionally add: affiliation, orcid, alias (GitHub/Kaggle handle)
+repository-code: >-
+  https://github.com/[REPLACE: your-username]/breast-cancer
+date-released: "2026-12-30"
+version: "1.0.0"
+keywords:
+  - survival-analysis
+  - breast-cancer
+  - progression-free-survival
+  - kaggle-competition
+  - cox-model
+  - pairwise-ranking
+  - xgboost
+  - medical-informatics
+preferred-citation:
+  type: software
+  title: >-
+    Breast Cancer Progression Prediction: a research portfolio for the
+    Novartis Kaggle competition
+  authors:
+    - name: "[REPLACE: your full name]"
+  # repository-code: https://github.com/[REPLACE: your-username]/breast-cancer
+  date-released: "2026-12-30"
+  version: "1.0.0"
