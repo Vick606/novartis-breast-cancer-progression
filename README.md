@@ -14,7 +14,7 @@
 [![SciPy](https://img.shields.io/badge/SciPy-pair%20logistic%20fit-8CAAE6?style=flat-square&logo=scipy&logoColor=white)]
 [![Status](https://img.shields.io/badge/status-research%20portfolio-lightgrey?style=flat-square)]
 
-**Public Kaggle score 0.67** · three offline submissions · **best local registry validation C-index 0.6428** · **17 experiment phases** · **evidence-gated submission slots**
+**Public Kaggle score 0.67** · three offline submissions · **best local registry validation C-index 0.6463** · **18 experiment phases** · **evidence-gated submission slots**
 
 </div>
 
@@ -31,7 +31,8 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 | Evaluation | Score | Scope |
 |---|---:|---|
 | Fixed-penalty Cox (Phase 9) | 0.6122 | Mean registry validation C, two repeated five-fold seeds |
-| Balanced pair logistic (Phase 17) | **0.6428** | Mean registry validation C, three fresh seeds; also best on the prior-masked, stress and pseudo-trial axes |
+| Balanced pair logistic (Phases 16–18) | **0.6463** | Mean registry validation C; replicated 0.6402 / 0.6428 / 0.6463 across three split-seed families |
+| Phase 18 trial-transfer gates | hold | SurvivalPFN, schedule-invariant panel and their blends: none passed prespecified gates |
 | Submission 01 — SciPy penalized Cox | 0.67 | Public leaderboard (participant-reported) |
 | Submission 02 — XGBoost `survival:cox` | 0.67 | Public leaderboard (participant-reported) |
 | Submission 03 — balanced pair logistic | 0.67 | Public leaderboard (participant-reported) |
