@@ -197,3 +197,15 @@ Three candidates (pair logistic alone; equal-weight pair-logistic + ETMart blend
 The pair logistic replicated from Phase 16 (0.6402 to 0.6428) with the lowest seed variance of any member (0.0017) and beat the anchor on all four axes. The four-member blend failed the masking gate again, replicating the Phase 16 mechanism: domain-panel tree members depend heavily on prior-treatment columns. The plain-C margin between the pair logistic and blend_pe (0.0001) is within noise; the prespecified tie-break selected the pair logistic, which is also the simpler deterministic artifact. The rule, candidate list and outcome are saved to `decision.json`.
 
 Limitations: reused registry patients; candidates informed by Phase 16; masking, stress and pseudo-trial scores are local proxies and cannot establish trial performance.
+
+## Submission 3 — balanced pair logistic
+
+**Decision** — the prespecified Phase 17 rule selected the pair logistic alone (P28D panel, balanced l2 0.30) over both blends and the anchor.
+
+Notebook reference — `18_submission_03_pairlogit.ipynb` (local working copy; committed run on Kaggle).
+
+Local validation supported the candidate: mean registry C 0.6428 on fresh seeds 101, 271 and 919, beating the anchor on the plain (0.6428 vs 0.6288), prior-masked (0.6216 vs 0.6183), stress (0.6511 vs 0.6322) and pseudo-trial (0.6457 vs 0.6311) axes. The model is deterministic — no seeds, no sampling — and uses only numpy, scipy, scikit-learn and polars.
+
+The offline Kaggle run completed and produced a validated `submission.csv`. The reported public score was **0.67 — the third consecutive identical public score**, despite local registry validation improving by roughly +0.03 C-index from the Submission 1 model family to this candidate.
+
+Interpretation: the public board is a two-decimal aggregate over a 35% stratified subset in which trial patients carry half the weight. Registry-only gains of the size achieved here did not visibly move it. The trial stratum cannot be measured locally; the masked, stress and pseudo-trial axes are proxies only. The result is recorded as-is: three model families, one public score.
