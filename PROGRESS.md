@@ -342,3 +342,21 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Prespecified gates: G1 passed (mean Spearman vs anchor 0.790–0.825); G2 passed (blend 0.6412 vs anchor 0.6219, 14/15 folds); G3 failed (masked-prior blend 0.6111 vs anchor 0.6164).
 - The G3 failure is informative: domain-panel tree members depend heavily on prior-treatment columns (depth-2 masked drop −0.040 vs anchor −0.006) and equal-weight blending inherits that. The pair logistic alone beat the anchor on every axis, including prior-masked (0.6223), stress (0.6498) and pseudo-trial (0.6428).
 - Next: Phase 17 prespecifies pair-logistic-centric candidates on fresh splits with prior masking as a primary criterion, then decides the Submission 3 configuration. Results remain exploratory on reused registry patients; trial performance is unknown.
+
+## Phase 17 preparation — candidate evaluation
+
+- Created `notebooks/17_candidate_eval.ipynb`, reusing the verified Phase 16 machinery verbatim on fresh unused seeds 101, 271 and 919.
+- Three prespecified candidates against the Submission 2 anchor: the pair logistic alone, an equal-weight pair-logistic + ETMart blend, and the Phase 16 four-member blend.
+- The decision rule is fixed before running: a candidate passes only if its mean plain C and mean prior-masked C both reach the anchor's; among passers the highest mean plain C is selected; otherwise the slot is held. The rule, candidate list and outcome are saved to `decision.json`.
+- Expected 75 model fits plus two blends, about five to eight minutes. Artifacts save under `experiments/phase17_candidate_eval/`.
+- The user will run the notebook. No candidate has been selected or submitted.
+
+## Phase 17 review — candidate evaluation
+
+- All 12 code cells completed on fresh seeds 101, 271 and 919. The 105 fold/member scores are finite and the three OOF files contain 1,146 unique matching IDs. The pair engine reproduced 424,721 comparable pairs and matched the competition scorer to 1e-9.
+- Mean registry C-index: 0.6429 for the four-member blend, 0.6428 for the pair logistic, 0.6427 for the pair-logistic + ETMart blend, 0.6324 ByDay, 0.6323 stumps, 0.6293 ETMart and 0.6288 for the anchor.
+- Prespecified rule outcome: the pair logistic and blend_pe passed both the plain and prior-masked criteria; blend_noxgb4 failed masking (0.6127 vs anchor 0.6183), replicating the Phase 16 mechanism. The highest plain mean among passers selected the pair logistic; its 0.0001 margin over blend_pe is within noise and the rule was not revisited.
+- The pair logistic replicated from Phase 16 (0.6402 to 0.6428) with the lowest seed variance of any member (0.0017) and beat the anchor on all four axes: plain, prior-masked (0.6216 vs 0.6183), stress (0.6511 vs 0.6322) and pseudo-trial (0.6457 vs 0.6311).
+- Descriptive nuance: the pair logistic beat the anchor on 10 of 15 folds while blend_pe won 13 of 15; the mean edge is carried by larger wins on some folds.
+- Submission 3 candidate: the pair logistic alone on the P28D panel (116 predictors, balanced l2 0.30). It is deterministic and uses only numpy, scipy, scikit-learn and polars — the simplest offline Kaggle candidate to date.
+- Selection on reused registry patients cannot establish trial performance; the masked, stress and pseudo-trial axes are local proxies, not measurements.
