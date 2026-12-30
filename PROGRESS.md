@@ -386,3 +386,12 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Evidence-ranked trial mechanisms: (1) SurvivalPFN as a trial-facing member (AlekseiProvorov's Day-100 recipe via prvsiyan's re-implementation; Apache 2.0; offline Kaggle datasets verified: leoprovorov/survivalpfn-v01-offline 75.6 MB, sid0sid/novartis-offline-kit 515 MB; local validation needs a torch-CPU + survivalpfn install - user decision pending); (2) within-STUDYTYPE rank blending with per-study assembly (metric-aligned; mechanism validated in Phases 15-17); (3) schedule-invariant feature menus (ECOG max excluded under visit inflation; locally testable via the stress axis); (4) diverse equal-weight blending (helps only when members disagree).
 - Registry-side headroom is small (0.64 vs published 0.66-0.68) with no high-confidence lever; deprioritized.
 - Proposed Phase 18 with prespecified gates is recorded in the memo; awaiting the user's decision on the local SurvivalPFN dependency.
+
+## Phase 18 preparation — trial-transfer validation
+
+- Environment verified by the user: torch 2.16.0+cpu, survivalpfn imports, existing stack intact. Created `notebooks/18_trial_transfer.ipynb` and `SurvivalPFNRanker` in `src/rankers.py`.
+- Fresh seeds 11, 211 and 311. Members: the pair-logistic anchor on P28D, the schedule-invariant variant on P28DS (ECOG max and e_ge1 removed per the published trial-menu rationale), and SurvivalPFN on median-imputed raw P28D values with Day-99-landmark times and median/RMST rank-average risk, following prvsiyan's re-implementation.
+- Two equal-weight within-fold blend candidates. The prespecified decision rule is printed in the settings cell: pass = plain >= anchor AND masked >= anchor AND complete-records C >= anchor - 0.005; a blend is preferred over the best single member only if it matches or beats its plain C and their mean Spearman is at most 0.88.
+- Measurement correction: Phase 16-17 `stress_c` is relabeled `cr_c`. The trial_shift visit-count inflation is inert for panels excluding n_days and TOTALS columns, so those scores were complete-records-subset C all along; the numbers are unchanged and the inert shift block is dropped.
+- Expected about 45 model fits (30 fast, 15 SurvivalPFN), roughly five to ten minutes. The first SurvivalPFN run downloads the Apache-2.0 checkpoint (~75 MB, cached outside the repo) and verifies prvsiyan's SHA-256.
+- Artifacts save under `experiments/phase18_trial_transfer/`. The user will run the notebook.
