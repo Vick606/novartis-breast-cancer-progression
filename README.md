@@ -12,6 +12,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-preprocessing-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)]
 [![XGBoost](https://img.shields.io/badge/XGBoost-survival%20boosting-2E7D6B?style=flat-square)]
 [![SciPy](https://img.shields.io/badge/SciPy-pair%20logistic%20fit-8CAAE6?style=flat-square&logo=scipy&logoColor=white)]
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-research%20portfolio-lightgrey?style=flat-square)]
 
 **Public Kaggle score 0.67** · three offline submissions · **best local registry validation C-index 0.6463** · **18 experiment phases** · **evidence-gated submission slots**
@@ -133,7 +134,7 @@ Obtain the data from the competition after accepting its rules and place the dow
 
 **Limitations** — This is a ranking exercise for a competition; it is not meant for decisions about anyone's care. No training patient is from the trial cohort, so trial performance cannot be measured locally. Feature and model choices were informed by earlier experiments on the same registry patients; reported validation is exploratory.
 
-**Attribution** — The competition and data are provided by Novartis through Kaggle. Community domain ideas and recipes re-implemented here are from caoyupeng, prvsiyan, kalidenaiarys, Roman M, AlekseiProvorov, Malyshev Danil and goodpjw2008 (all public under Apache 2.0, credited in [`docs/community_evidence.md`](docs/community_evidence.md)). Methodology references: TRIPOD+AI, PROBAST+AI and BMJ clinical-prediction guidance — see [`docs/research_review.md`](docs/research_review.md).
+**Attribution** — The competition and data are provided by Novartis through Kaggle. Community domain ideas and recipes re-implemented here are from caoyupeng, prvsiyan, kalidenaiarys, Roman M, AlekseiProvorov, Malyshev Danil and goodpjw2008 (all public under Apache 2.0, credited in [`docs/community_evidence.md`](docs/community_evidence.md)). Methodology references: TRIPOD+AI, PROBAST+AI and BMJ clinical-prediction guidance — see [`docs/research_review.md`](docs/research_review.md). This repository's own code and documentation are released under the Apache License 2.0 ([`LICENSE`](LICENSE)); adapted community code retains its Apache-2.0 attribution notices.
 
 ---
 
