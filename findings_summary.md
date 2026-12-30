@@ -1,6 +1,6 @@
 # Novartis breast cancer progression prediction — findings summary
 
-> **Update (29 December 2026):** This summary covers Phases 1-9. Later work validated a compact clinical panel with staging day (Phases 11-13), shallow XGBoost survival boosting that outperformed Cox locally (0.6288 registry C-index, Phase 14) and fixed rank blends (Phase 15). Submission 2 (XGBoost) scored **0.67** on the public leaderboard — no improvement over Submission 1. Current records: `PROGRESS.md` and `docs/experiment_log.md`.
+> **Update (30 December 2026):** This summary covers Phases 1-9. Later work validated a compact clinical panel with staging day and domain-feature extensions (Phases 11-16), a balanced pairwise logistic that reached **0.6428** registry C under a prespecified decision rule (Phases 16-17), and three offline Kaggle submissions. Submissions 1-3 (SciPy Cox, XGBoost, pair logistic) each printed **0.67** on the public leaderboard — no improvement despite roughly +0.03 of local registry gain across the three model families. Current records: `PROGRESS.md`, `docs/experiment_log.md`, `docs/community_evidence.md` and `docs/error_log.md`.
 
 ## Executive summary
 
