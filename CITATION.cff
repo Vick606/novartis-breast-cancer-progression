@@ -1,7 +1,6 @@
 # This CITATION.cff file makes the repository citable from GitHub's
-# "Cite this repository" button. REPLACE the two bracketed placeholders
-# (author name and repository URL) before committing, and set the license
-# field once the LICENSE decision is made.
+# "Cite this repository" button. The license field below must be aligned
+# with the final LICENSE decision before the repository is finalized.
 cff-version: 1.2.0
 message: "If you use this research portfolio, please cite it as below."
 title: >-
@@ -18,10 +17,10 @@ abstract: >-
 type: software
 license: "Apache-2.0"   # TODO: align with the final LICENSE decision
 authors:
-  - name: "[REPLACE: your full name]"
+  - name: "Victor K."
     # Optionally add: affiliation, orcid, alias (GitHub/Kaggle handle)
 repository-code: >-
-  https://github.com/[REPLACE: your-username]/breast-cancer
+  https://github.com/Vick606/novartis-breast-cancer-progression
 date-released: "2026-12-30"
 version: "1.0.0"
 keywords:
@@ -39,7 +38,7 @@ preferred-citation:
     Breast Cancer Progression Prediction: a research portfolio for the
     Novartis Kaggle competition
   authors:
-    - name: "[REPLACE: your full name]"
-  # repository-code: https://github.com/[REPLACE: your-username]/breast-cancer
+    - name: "Victor K."
+  repository-code: https://github.com/Vick606/novartis-breast-cancer-progression
   date-released: "2026-12-30"
   version: "1.0.0"
