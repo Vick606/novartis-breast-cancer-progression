@@ -395,3 +395,13 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Measurement correction: Phase 16-17 `stress_c` is relabeled `cr_c`. The trial_shift visit-count inflation is inert for panels excluding n_days and TOTALS columns, so those scores were complete-records-subset C all along; the numbers are unchanged and the inert shift block is dropped.
 - Expected about 45 model fits (30 fast, 15 SurvivalPFN), roughly five to ten minutes. The first SurvivalPFN run downloads the Apache-2.0 checkpoint (~75 MB, cached outside the repo) and verifies prvsiyan's SHA-256.
 - Artifacts save under `experiments/phase18_trial_transfer/`. The user will run the notebook.
+
+## Phase 18 review — trial-transfer validation
+
+- All 12 code cells completed on fresh seeds 11, 211 and 311. The smoke test passed with the checkpoint SHA-256 match (prvsiyan's published hash); the 75 fold/member scores are finite and the three OOF files are valid.
+- The anchor replicated at 0.6463 plain (Phase 17: 0.6428; Phase 16: 0.6402) — stable across a third split family.
+- The schedule-invariant variant (P28DS, ECOG max and e_ge1 removed) cost −0.0017 plain and −0.0012 masked (2/15 wins): the maximum statistic carries nearly nothing on registry and removing it is cheap. It failed the prespecified plain and masked gates regardless.
+- SurvivalPFN (0.6090 plain, 0.5705 masked) was the weakest member tested in any phase and did genuinely disagree (Spearman 0.71-0.72 vs the pair logistic), but disagreement with worse accuracy is noise, not signal. Both blends containing it fell below the anchor on every axis (−0.004 to −0.009 plain).
+- Prespecified decision: **no candidate passed; the slot is held.** Rule and outcome are recorded in `experiments/phase18_trial_transfer/decision.json`.
+- Interpretation: the locally testable trial-transfer hypothesis space is now exhausted — diverse blends (Phases 16-17), SurvivalPFN membership (Phase 18) and the schedule-invariant panel (Phase 18) all failed their gates. The only confirmed lever remains the domain-feature extension already in the anchor (+0.0133, Phase 16).
+- Strategic position: the registry side is measured and calibrated within 0.01 of the hidden test; the trial side is saturated near 0.76 across published work and unmeasurable here; the public board is topped by leaderboard-inversion artifacts. Recommendation: complete the portfolio; spend no further submission slot without evidence that clears a gate. Awaiting the user's decision.
