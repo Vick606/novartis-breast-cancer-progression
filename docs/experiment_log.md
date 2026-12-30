@@ -178,3 +178,22 @@ Event x follow-up-quartile stratified five-fold splits on fresh seeds 77, 333 an
 Domain features added +0.0133 paired over the anchor (12/15 folds), above the documented +0.0060. The documented stumps advantage over depth-2 did not replicate on these settings (−0.002, 6/15). QoL composites were neutral (−0.001, 6/15) and the arm was dropped. Prespecified gates: disagreement passed (mean Spearman vs anchor 0.790–0.825), the blend beat the anchor on plain C, but the blend failed the prior-masked gate (0.6111 vs 0.6164) because domain-panel tree members lose 0.033–0.040 masked while the pair logistic loses 0.018 and beats the anchor masked.
 
 Limitations: reused registry patients; member and feature choices informed by the community memo; masking is a sensitivity test and cannot establish trial performance. Stress and pseudo-trial scores imitate the trial cohort without measuring it.
+
+## Phase 17 — Candidate evaluation and prespecified decision
+
+Notebook reference — `17_candidate_eval.ipynb` (local working notebook).
+
+**Question** — Which single candidate justifies Submission 3 under a decision rule fixed before running?
+
+Three candidates (pair logistic alone; equal-weight pair-logistic + ETMart blend; the Phase 16 four-member blend) were evaluated against the Submission 2 anchor on fresh seeds 101, 271 and 919 with the Phase 16 harness. Rule: a candidate passes when its mean plain C and mean prior-masked C both reach the anchor's; among passers the highest mean plain C is selected; otherwise the slot is held.
+
+| Member | Registry C | Prior-masked C | Stress C | Pseudo-trial C | Rule |
+|---|---:|---:|---:|---:|---|
+| Anchor (XGBoost depth-2, P28) | 0.6288 | 0.6183 | 0.6322 | 0.6311 | — |
+| Pair logistic, P28D | 0.6428 | 0.6216 | 0.6511 | 0.6457 | passes — selected |
+| Blend pair logistic + ETMart | 0.6427 | 0.6210 | — | — | passes |
+| Blend four members | 0.6429 | 0.6127 | — | — | fails masking |
+
+The pair logistic replicated from Phase 16 (0.6402 to 0.6428) with the lowest seed variance of any member (0.0017) and beat the anchor on all four axes. The four-member blend failed the masking gate again, replicating the Phase 16 mechanism: domain-panel tree members depend heavily on prior-treatment columns. The plain-C margin between the pair logistic and blend_pe (0.0001) is within noise; the prespecified tie-break selected the pair logistic, which is also the simpler deterministic artifact. The rule, candidate list and outcome are saved to `decision.json`.
+
+Limitations: reused registry patients; candidates informed by Phase 16; masking, stress and pseudo-trial scores are local proxies and cannot establish trial performance.
