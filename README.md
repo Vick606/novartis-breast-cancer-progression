@@ -35,9 +35,10 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 | Submission 01 — SciPy penalized Cox | 0.67 | Public leaderboard (participant-reported) |
 | Submission 02 — XGBoost `survival:cox` | 0.67 | Public leaderboard (participant-reported) |
 | Submission 03 — balanced pair logistic | 0.67 | Public leaderboard (participant-reported) |
+| Score decomposition (probe) | registry 0.64 / trial 0.70 | Reversed-order probe of Submission 3; ±0.01, public board |
 
 > [!NOTE]
-> **The finding that matters.** Local registry ranking improved by roughly **+0.03 C-index across three structurally different model families**, yet the two-decimal stratified public aggregate printed **0.67 every time**. Leaderboard-decomposition arithmetic ([`docs/community_evidence.md`](docs/community_evidence.md)) bounds the trial stratum near 0.76 across all published work, implying the trial half — unmeasurable here — is the plausible bottleneck. The result is recorded as-is rather than chased.
+> **The finding that matters.** Local registry ranking improved by roughly **+0.03 C-index across three structurally different model families**, yet the two-decimal stratified public aggregate printed **0.67 every time**. A reversed-order probe measured our own halves directly: **registry 0.64, trial 0.70** — the trial stratum carries the larger gap to the published 0.71–0.73 cluster, while our local registry validation (0.6428) matched the hidden-test registry half within 0.01. The result is recorded as-is rather than chased ([method](docs/community_evidence.md)).
 
 ## 🔬 What's inside
 
