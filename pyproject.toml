@@ -10,6 +10,8 @@ dependencies = [
     "polars>=2.2.0",
     "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
+    "survivalpfn>=0.1.0",
+    "torch>=2.16.0",
     "xgboost>=3.5.0",
 ]
 
