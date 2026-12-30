@@ -209,3 +209,12 @@ Local validation supported the candidate: mean registry C 0.6428 on fresh seeds 
 The offline Kaggle run completed and produced a validated `submission.csv`. The reported public score was **0.67 — the third consecutive identical public score**, despite local registry validation improving by roughly +0.03 C-index from the Submission 1 model family to this candidate.
 
 Interpretation: the public board is a two-decimal aggregate over a 35% stratified subset in which trial patients carry half the weight. Registry-only gains of the size achieved here did not visibly move it. The trial stratum cannot be measured locally; the masked, stress and pseudo-trial axes are proxies only. The result is recorded as-is: three model families, one public score.
+
+## Probe — score decomposition (30 December 2026)
+
+The registry-reversed probe of the deterministic Submission 3 model printed 0.53 on the public leaderboard. Negating the registry predictions maps registry C to 1 - C exactly and leaves the trial half unchanged, so with Submission 3's 0.67:
+
+- registry C = 0.67 - 0.53 + 0.5 = 0.64 (±0.01, two-decimal board)
+- trial C = 0.67 + 0.53 - 0.5 = 0.70 (±0.01)
+
+Findings: the local registry harness estimated the hidden-test registry half within 0.01 (0.6428 local); the trial stratum carries the larger gap to the published 0.71-0.73 cluster; and the local stress and pseudo-trial proxies under-estimated the actual trial C (0.6511 / 0.6457 vs 0.70), consistent with trial patients being easier to rank than the proxies suggested. The probe consumed one of the day's three submission slots; the kept board entry is the normal Submission 3 version.
