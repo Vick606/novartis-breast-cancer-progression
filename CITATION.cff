@@ -1,6 +1,5 @@
 # This CITATION.cff file makes the repository citable from GitHub's
-# "Cite this repository" button. The license field below must be aligned
-# with the final LICENSE decision before the repository is finalized.
+# "Cite this repository" button.
 cff-version: 1.2.0
 message: "If you use this research portfolio, please cite it as below."
 title: >-
@@ -15,7 +14,7 @@ abstract: >-
   training labels make the trial stratum unmeasurable locally; all local
   figures are documented as exploratory estimates.
 type: software
-license: "Apache-2.0"   # TODO: align with the final LICENSE decision
+license: "Apache-2.0"
 authors:
   - name: "Victor K."
     # Optionally add: affiliation, orcid, alias (GitHub/Kaggle handle)
