@@ -2,7 +2,6 @@
 
 import numpy as np
 import pandas as pd
-from catboost import CatBoostRegressor
 from lifelines import CoxPHFitter
 from lifelines.utils import concordance_index
 from sklearn.compose import ColumnTransformer
@@ -109,6 +108,8 @@ def fit_predict(model_name, x_train, x_valid, outcomes, seed=42):
         return model.predict_log_partial_hazard(pd.DataFrame(x_valid, columns=names)).to_numpy()
     if model_name == "catboost":
         # CatBoost Cox uses positive event times and negative censored times.
+        # Imported lazily so non-CatBoost work does not require the package.
+        from catboost import CatBoostRegressor
         signed_time = np.where(event == 1, duration, -duration)
         model = CatBoostRegressor(
             loss_function="Cox", iterations=500, depth=4, learning_rate=0.03,
