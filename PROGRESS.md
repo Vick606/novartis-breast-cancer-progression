@@ -331,3 +331,14 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Two structurally different models (penalized Cox vs depth-2 boosting, local component Spearman 0.84) produced the same public score, suggesting the bottleneck is not model choice alone.
 - Slot 2 is consumed without improvement. Submission 1 (0.67) remains the known best. Slot 3 (frozen blend) is held.
 - Next, a thorough research phase to identify what limits the score and which changes are evidence-backed, before any further submission.
+
+## Phase 16 review — diverse ranker lab
+
+- Design and evidence base recorded in `docs/community_evidence.md`; tooling errors and prevention rules in `docs/error_log.md`. Notebook `notebooks/16_ranker_lab.ipynb` executed fully after five fixes.
+- All 12 code cells completed. The 135 fold/member scores are finite and the three OOF rank files contain 1,146 unique matching IDs. Folds are stratified on event and follow-up-time quartile with fresh seeds 77, 333 and 888. The pair engine reproduced the documented 424,721 comparable pairs and matched competition_score to 1e-9 on random risks.
+- Panels: P28 (28 predictors, the Submission 2 configuration as anchor), P28D (116, domain kept 88/93), P28DQ (119). Fifty-seven panel columns are prior-derived and masked in the sensitivity arm.
+- Mean registry C-index: 0.6219 anchor, 0.6351 depth-2 XGBoost on P28D, 0.6331 stumps, 0.6402 balanced pair logistic, 0.6253 ETMart, 0.6298 ByDay, 0.6412 equal-weight five-member blend, 0.6414 four-member blend.
+- Domain features added +0.0133 paired over the anchor (12/15 folds), exceeding the documented +0.0060. The documented stumps gain over depth-2 did not replicate on these settings (−0.002, 6/15). QoL composites were neutral (−0.001, 6/15); the QoL arm is dropped.
+- Prespecified gates: G1 passed (mean Spearman vs anchor 0.790–0.825); G2 passed (blend 0.6412 vs anchor 0.6219, 14/15 folds); G3 failed (masked-prior blend 0.6111 vs anchor 0.6164).
+- The G3 failure is informative: domain-panel tree members depend heavily on prior-treatment columns (depth-2 masked drop −0.040 vs anchor −0.006) and equal-weight blending inherits that. The pair logistic alone beat the anchor on every axis, including prior-masked (0.6223), stress (0.6498) and pseudo-trial (0.6428).
+- Next: Phase 17 prespecifies pair-logistic-centric candidates on fresh splits with prior masking as a primary criterion, then decides the Submission 3 configuration. Results remain exploratory on reused registry patients; trial performance is unknown.
