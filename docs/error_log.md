@@ -41,6 +41,13 @@ Operational errors met in this project, with root cause, resolution and the rule
 - **Resolution:** each column is replaced with a floating-point NaN column before assignment.
 - **Rule:** masking frames are float dtype; build them from float panels with `.copy()`.
 
+### E5 extension. int64 count columns and `.loc` strictness (Phase 19)
+
+- **Symptom:** `TypeError: Invalid value 'nan' for dtype 'int64'` on `masked_frame.loc[:, mask_columns] = np.nan`.
+- **Root cause:** the three prior-therapy count columns (`PriorMED_n_records`, `PriorRAD_n_records`, `PriorSUR_n_records`) are int64 in the joined panel — Polars `len()`-derived counts stay integral, and pandas keeps int64. The multi-column `.loc` scalar-assignment path demands in-place dtype compatibility, while per-column `df[col] = np.nan` silently upcasts — which is why Phases 16-18 never surfaced it.
+- **Resolution:** per-column float64 NaN Series assignment (the E5 pattern), plus a one-time non-float dtype audit print that identified the columns.
+- **Rule:** never rely on assignment-path permissiveness for masking; assign explicit float columns. Panel dtypes are not guaranteed to be float.
+
 ## Notebook execution patterns (Phase 16)
 
 ### E6. Multi-block prediction offset bug
