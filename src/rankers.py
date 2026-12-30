@@ -9,6 +9,7 @@ absolute PROGRESSDAY (> 99) and E is the 0/1 event indicator.
 """
 
 import numpy as np
+import pandas as pd
 from scipy.optimize import minimize
 from scipy.special import expit
 
@@ -130,3 +131,32 @@ class ETMart:
 
     def predict(self, X):
         return self.m.predict(np.asarray(X, dtype=float))
+
+
+class SurvivalPFNRanker:
+    """SurvivalPFN v0.1 (Apache 2.0): an in-context prior-data fitted network
+    for right-censored survival data. Fit consumes the context rows in a single
+    forward pass (no fine-tuning); prediction ranks by the event-time median and
+    RMST, following prvsiyan's re-implementation of AlekseiProvorov's Day-100
+    recipe. Times are measured from the Day-99 landmark (T - 99)."""
+
+    def __init__(self, model_path="shi-ang/SurvivalPFN", device="cpu"):
+        self.model_path, self.device = model_path, device
+
+    def fit(self, X, T, E):
+        from survivalpfn import SurvivalEstimator
+        self.est = SurvivalEstimator(device=self.device, model_path=self.model_path)
+        self.est.fit(X=np.asarray(X, dtype=np.float32),
+                     T=np.asarray(T, dtype=np.float32) - 99.0,
+                     delta=np.asarray(E, dtype=np.float32))
+        return self
+
+    def predict(self, X):
+        curve = self.est.predict_event_distribution(np.asarray(X, dtype=np.float32))
+        med = curve.median().detach().cpu().numpy()
+        rmst = curve.rmst().detach().cpu().numpy()
+
+        def rank01(v):
+            return pd.Series(v).rank(method="average", pct=True).to_numpy()
+
+        return 0.5 * rank01(-med) + 0.5 * rank01(-rmst)
