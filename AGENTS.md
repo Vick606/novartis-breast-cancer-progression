@@ -58,7 +58,8 @@ that is always an acceptable outcome. Current state: `docs/findings.md`.
   the notebook title or settings cell; persist the outcome to `decision.json`.
   Never renegotiate a gate after seeing results.
 - Fresh split seeds only. Used so far (never reuse): 42, 123, 2026, 21, 202,
-  777, 31, 404, 909, 77, 333, 888, 101, 271, 919, 11, 211, 311, 19, 1907, 2607.
+  777, 31, 404, 909, 77, 333, 888, 101, 271, 919, 11, 211, 311, 19, 1907,
+  2607, 1601, 1602, 1603, 5301, 5302, 5303.
 - All comparisons paired on identical folds; re-estimate any anchor within the
   same notebook run — never compare against numbers borrowed from earlier phases.
 - No weights or hyperparameters fitted to public-leaderboard history. No
