@@ -255,3 +255,49 @@ Fresh seeds 19, 1907 and 2607; 30 paired fits (anchor + kernel per fold); gates 
 The kernel lost on every axis: mean paired gain −0.0321, 0/3 seed families positive, component Spearman 0.709. All four gates failed and the blend was not evaluated. Decision: hold, saved to `decision.json`.
 
 The community's documented +0.0109 kernel gain was kernel over ridge Cox; the anchor here is already a pairwise model, so the replication tested a contrast the project had passed. Limitations: reused registry patients; Nystroem hyperparameters fixed at published defaults without tuning (per prespecification); trial effects unmeasurable.
+
+## Phase 20 — Compact clinical recipe replication
+
+**Question** — Does the reported compact clinical Cox/XGBoost v3 recipe beat the Phase 17 pair-logistic P28D anchor on matched fresh registry folds and prespecified sensitivity views?
+
+The local notebook independently implements the published v3 variant B feature construction described in [ajuarez93's report](https://www.ajuarez93.com/competitions/novartis-breast-cancer) and [public notebook](https://github.com/ajuarez93/kaggle/blob/main/novartis-breastcancer/v3-compact-clinical-cox.ipynb). The reported public score is participant-reported and not a guarantee. The project's stored compact panel is not the same feature set; this phase explicitly rebuilds and checks the reported 123-column variant B before fitting. `STAGEINITDAY` is named stage-init timing, not treated as a confirmed diagnosis date.
+
+Candidate settings frozen before fitting: Breslow Cox L2=5; XGBoost `survival:cox`, depth 2, learning rate 0.02, 226 rounds and three fixed model seeds; blend 0.1 Cox / 0.9 XGBoost percentile ranks. Re-estimate the Phase 17 `LinePairs(l2=0.30, balance=True)` P28D anchor within the same folds. Compare on event-by-follow-up-quartile five-fold splits with fresh seeds 1601, 1602 and 1603. Report plain C, validation-only prior masking, and the fixed ECOG <= 1-or-missing / THERAPY2 == 1 / censor-at-day-1155 registry slice. The latter is a proxy and cannot measure trial C.
+
+Prespecified gate: mean paired plain-C gain >= +0.003; positive plain gain in at least two of three split-seed families; mean prior-masked and trial-like-slice gains each >= -0.002. Any undefined required slice score means hold. The gate was not changed after results.
+
+The user-run notebook completed all 7 code cells without errors. The feature-panel assertion and numerical gradient check passed; all 30 paired fold/model scores were finite. Artifact audit confirmed three matching seed summaries and three OOF files with 1,146 unique IDs and finite predictions.
+
+| Paired candidate-minus-anchor view | Mean gain | Positive seed families |
+|---|---:|---:|
+| Plain registry C | −0.019921 | 0/3 |
+| Prior-masked registry C | −0.025691 | — |
+| Trial-like registry proxy C | −0.020487 | — |
+
+**Decision** — `hold_no_candidate_passed`; every gate failed. The candidate was not submitted, and no public score was measured. The trial-like slice is a registry proxy, not trial validation; the trial half remains unmeasured.
+
+## Phase 21 — Alias-harmonized burden-feature ablation
+
+**Question** — Do compact family-level summaries of sparse SOC/ATC fields and an all-therapy count improve the P28D pair-logistic anchor on matched registry folds?
+
+An exact-competition public repository proposes folding sparse adverse-event and concomitant-medication codes into broader burden totals and counts. Its [README](https://github.com/coursegit24/kaggle-novartis-breast-cancer) reports public 0.69, but its saved [`final_results.json`](https://github.com/coursegit24/kaggle-novartis-breast-cancer/blob/main/results/final_results.json) contains local metrics only (ensemble mean 0.6411) and no verifiable Kaggle submission reference; the repository has no license file. This is a feature hypothesis only; no code was copied.
+
+An aggregate-only audit of this project's raw patient table found 263 sparse-code fields across the SOC/HLG/ATC families, of which 59 were zero throughout the 1,146-row registry training table. Three such fields were nonzero in the six-row test placeholder, all on `STUDYTYPE=1` placeholder rows. `THERAPY5` was also zero in training and nonzero in the placeholder. This verifies a schema/alias pattern only; the six-row placeholder does not reveal hidden-test prevalence or outcomes.
+
+The Phase 17 anchor is P28D (116 predictors). The candidate keeps it intact and adds the four supplied totals `SAECOUNT`, `CTCCOUNT`, `MHCOUNT`, `CMCOUNT`, plus nine deterministic features: sum and nonzero-code count for each of `SAESOC_*`, `CTCSOC_*`, `MHSOC_*`, `CMATC_*`, and sum of `THERAPY1..5`. Raw sparse code columns are not model inputs. Blank breakdown entries are zero-filled only within the family summaries; supplied totals remain separate because some positive totals have blank breakdowns. Candidate width: 129 predictors.
+
+Both anchor and candidate use `LinePairs(l2=0.30, balance=True)`, refit on matched five-fold event-by-follow-up-quartile splits with fresh seeds 5301, 5302 and 5303. Report plain registry C, the existing prior-masked sensitivity, and the fixed ECOG/regimen/censor-at-day-1155 trial-like registry proxy. The proxy is not trial validation. Prespecified gate: mean paired plain gain >= +0.003; positive plain gain in >=2/3 seed families; mean masked and trial-like gains each >= -0.002; any undefined required score means hold. Artifacts: `experiments/phase21_alias_burden/` (local, ignored). The user runs the notebook; no fits have been run by the assistant.
+
+### Phase 21 review
+
+The user-run notebook completed all 6 code cells without errors. The first Section 3 attempt failed because `anchor_frame` retained `SAECOUNT`, `CTCCOUNT`, `MHCOUNT`, and `CMCOUNT` even though those columns were absent from the selected 116-column `anchor_columns` list; joining the separate totals therefore duplicated names. The fix constructs the candidate from `anchor_frame[anchor_columns]` before adding totals and aggregates. The full rerun completed.
+
+The 30 fold/model scores are finite (15 per model); all three seed summaries match the fold scores, and each of the three OOF files contains 1,146 unique IDs and finite risks. Mean paired gains:
+
+| View | Mean gain | Gate |
+|---|---:|---|
+| Plain registry C | −0.001275 | Fail; required >= +0.003 and 2/3 positive seed families, observed 1/3 |
+| Prior-masked registry C | −0.002377 | Fail; required >= −0.002 |
+| Trial-like registry proxy C | −0.003359 | Fail; required >= −0.002 |
+
+**Decision** — `hold_no_candidate_passed`. The feature candidate was not submitted; no public score was measured. This phase provides no evidence about actual trial C.
