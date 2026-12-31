@@ -1,6 +1,6 @@
 # Findings and limitations
 
-**Status:** final research state as of 30 December 2026 (19 phases, 3 Kaggle submissions, 1 probe decomposition). Live records: `PROGRESS.md` and `docs/experiment_log.md`; per-experiment detail: `docs/experiment_log.md` and `experiments/` (local). Competition runs to March 2027.
+**Status:** final research state as of 31 December 2026 (21 phases, 3 Kaggle submissions, 1 probe decomposition). Live records: `PROGRESS.md` and `docs/experiment_log.md`; per-experiment detail: `docs/experiment_log.md` and `experiments/` (local). Competition runs to March 2027.
 
 ## Competition and data
 
@@ -22,6 +22,8 @@
 - **The balanced pairwise logistic (l2 0.30, 116-predictor P28D panel) is the strongest single model**: 0.6402 / 0.6428 / 0.6463 / 0.6443 mean registry C across **four independent split-seed families** (Phases 16–19). It was Submission 3's candidate.
 - XGBoost `survival:cox` (250 rounds) is competitive (0.6270–0.6288) but below the pair logistic; it was Submission 2. CatBoost Cox lost every Phase 5 comparison.
 - Community ledger results that did **not** replicate here: stumps-over-depth-2 (+0.0063 there, −0.002 here), deeper trees (negative), kernel/Nyström over the anchor (+0.0109 there for kernel-over-ridge-Cox; **−0.032 here**, Phase 19).
+- The independently rebuilt compact clinical Cox/XGBoost recipe failed Phase 20's prespecified comparison against the pair-logistic anchor: mean paired plain gain −0.0199, prior-masked gain −0.0257, and trial-like registry-proxy gain −0.0205; 0/3 seed families had positive plain gain. It was held, not submitted.
+- Phase 21's alias-harmonized candidate (four supplied event totals, sparse-code family sums/counts, and combined therapy count) also failed its prespecified comparison: mean paired plain gain −0.0013, prior-masked gain −0.0024, and trial-like registry-proxy gain −0.0034; plain gain was positive in 1/3 seed families. It was held, not submitted.
 - Equal-weight blends tie the single pair logistic (Phase 17: +0.0001 plain, −0.0006 masked). Blends help only with genuine disagreement — and **disagreement with worse accuracy is noise**: SurvivalPFN (0.6090 plain, ρ≈0.72, Phase 18) and the kernel member (0.6121, ρ≈0.71, Phase 19) both failed prespecified gates and dragged their blends down.
 - Equal weights beat board-searched weights in the community's own 5/5 fold test; no leaderboard-fitted weights were ever used here.
 
@@ -32,7 +34,7 @@
 - **Three submissions across three model families, each ~+0.01 local improvement, all printed public 0.67.** The independent review's qualified verdict stands: two-decimal display noise alone does not explain it; the public 35% subset and selection-optimism in reused-patient CV do part of the work. Local numbers are strong but optimistic.
 - The legitimate published frontier is **0.71–0.73 aggregate** (Rank-1 notebook 0.72–0.73, decomposed ≈ registry 0.66 / trial 0.76); the trial half saturates near 0.76–0.78 across all public recipes.
 - **The public board's top (~0.80–0.84) is a leaderboard-inversion artifact**: rebuilding ~285 public recipes and inferring hidden outcomes from printed scores (Gibbs sampler), whose own authors state the gain belongs to public-board patients and the private board will score clearly lower. This technique was deliberately not used — an integrity boundary, and self-defeating on the private board.
-- **Prespecified-gate discipline worked**: two independent experiment rounds (Phases 18–19) tested every remaining locally testable hypothesis; all candidates failed; the slot was held twice rather than spent on unsupported candidates.
+- **Prespecified-gate discipline worked**: four consecutive gated rounds (Phases 18–21) failed to find a candidate that justified a submission; the slot was held rather than spent on unsupported candidates.
 
 ## Limitations
 
@@ -47,4 +49,4 @@
 - Recorded best: **public 0.67** (Submissions 1–3 identical). The 0.67 entry is the kept board score; regressions are recoverable by re-submission.
 - The submission slot is **held**. The three-slot discipline is exhausted and no gate-passing candidate remains.
 - What would justify resuming competition: a new evidence-backed lever that passes prespecified local gates, or external trial-side data (none exists). Nothing else.
-- The portfolio deliverable: reproducible pipeline (`src/`), 19 phase notebooks (local), three offline submission notebooks, a 16-document research record, the E1–E8 error log with prevention rules, community/leaderboard analysis, an independent model review (`docs/copilot_review.md`), and this findings summary.
+- The portfolio deliverable: reproducible pipeline (`src/`), 21 phase notebooks (local), three offline submission notebooks, a 16-document research record, the E1–E9 error log with prevention rules, community/leaderboard analysis, an independent model review (`docs/copilot_review.md`), and this findings summary.
