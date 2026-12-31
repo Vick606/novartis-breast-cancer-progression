@@ -15,7 +15,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-research%20portfolio-lightgrey?style=flat-square)]
 
-**Public Kaggle score 0.67** · three offline submissions · **best local registry validation C-index 0.6463** · **18 experiment phases** · **evidence-gated submission slots**
+**Best reported public Kaggle score 0.68** · four submissions · **best local registry validation C-index 0.6463** · **22 experiment phases** · up to three submissions/day; best two count for final (user-reported)
 
 </div>
 
@@ -33,14 +33,16 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 |---|---:|---|
 | Fixed-penalty Cox (Phase 9) | 0.6122 | Mean registry validation C, two repeated five-fold seeds |
 | Balanced pair logistic (Phases 16–18) | **0.6463** | Mean registry validation C; replicated 0.6402 / 0.6428 / 0.6463 across three split-seed families |
+| Phase 22 pair-logistic + interval-hazard blend | 0.6446 | Mean plain registry C; mean gain +0.00105, but frozen masking/proxy gate failed |
 | Phase 18 trial-transfer gates | hold | SurvivalPFN, schedule-invariant panel and their blends: none passed prespecified gates |
 | Submission 01 — SciPy penalized Cox | 0.67 | Public leaderboard (participant-reported) |
 | Submission 02 — XGBoost `survival:cox` | 0.67 | Public leaderboard (participant-reported) |
 | Submission 03 — balanced pair logistic | 0.67 | Public leaderboard (participant-reported) |
+| Submission 04 — pair logistic + interval hazard | **0.68** | Public leaderboard (user-reported; Kaggle run artifacts not independently audited) |
 | Score decomposition (probe) | registry 0.64 / trial 0.70 | Reversed-order probe of Submission 3; ±0.01, public board |
 
 > [!NOTE]
-> **The finding that matters.** Local registry ranking improved by roughly **+0.03 C-index across three structurally different model families**, yet the two-decimal stratified public aggregate printed **0.67 every time**. A reversed-order probe measured our own halves directly: **registry 0.64, trial 0.70** — the trial stratum carries the larger gap to the published 0.71–0.73 cluster, while our local registry validation (0.6428) matched the hidden-test registry half within 0.01. The result is recorded as-is rather than chased ([method](docs/community_evidence.md)).
+> **What the new score does—and does not—show.** Submissions 1–3 printed **0.67**; the user reports Submission 4 (the Phase 22 50/50 pair-logistic/interval-hazard blend) printed **0.68**. This is an encouraging +0.01 displayed change, not evidence that the trial stratum improved: the candidate failed its frozen prior-masking and trial-like-proxy gates, and the Kaggle run/version has not been independently audited here. The earlier reversed-order probe measured Submission 3 at **registry 0.64 / trial 0.70** (±0.01), leaving trial performance the central uncertainty ([method](docs/community_evidence.md)).
 
 ## 🔬 What's inside
 
@@ -50,7 +52,7 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 - 🎯 **Community recipe replication** — Apache-2.0 domain ideas and the balanced pairwise loss re-implemented locally; the pair enumeration reproduced the documented 424,721 comparable pairs and matched the competition scorer to 1e-9
 - 🛡️ **Transfer-robust validation** — prior-treatment masking, protocol-like stress shifts, pseudo-trial eligibility, event × follow-up-quartile folds
 - 📉 **Documented negative results** — the stumps-over-depth-2 gain did not replicate; QoL composites were neutral; the four-member blend failed the masking gate on two independent split families
-- 🛠️ **Operational error log** — eight environment and framework failures with root causes and prevention rules ([`docs/error_log.md`](docs/error_log.md))
+- 🛠️ **Operational error log** — E1–E9 environment and framework failures with root causes and prevention rules ([`docs/error_log.md`](docs/error_log.md))
 
 ## 🧪 Pipeline
 
@@ -80,8 +82,12 @@ flowchart LR
 - Fold-safe preprocessing — encoding, imputation, scaling and constant removal fitted inside training folds only
 - Three split families for candidate decisions; fresh unused seeds for the final selection
 - Every candidate scored four ways: plain C, prior-masked C, stress C, pseudo-trial C
-- Submission slots spent only when prespecified local gates pass; the known best (0.67) stays protected because Kaggle re-submission covers regressions
+- Keep the current best (0.68) protected. The user reports up to three submissions are allowed daily and the best two are used for final scoring; this allowance is capacity, not a quota, and scores are not used to tune weights.
 - Kaggle artifacts run offline, CPU-only, deterministic, with dynamic test sizes and output validation
+
+## 🎯 Submission strategy
+
+The project owner reports that the competition permits **three submissions per day** and uses the **best two submissions for the final result**; check Kaggle's current rules/UI before final selection. This makes controlled exploration worthwhile: submit distinct, pre-specified candidates rather than near-identical hyperparameter variants, retain the current 0.68 entry, and record every public result as rounded leaderboard evidence—not as trial validation. A lower-scoring entry should not displace either of the two current best entries under this reported selection rule.
 
 ## 📁 Project map
 
