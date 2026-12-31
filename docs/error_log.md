@@ -70,6 +70,13 @@ Operational errors met in this project, with root cause, resolution and the rule
 - **Root cause:** the kernel caches imported `src/` modules, and the editor can hold unsaved buffers that overwrite on-disk fixes.
 - **Rule:** after any assistant edit — reload the notebook from disk, restart the kernel for `src/` changes, and prefer Restart & Run All after a mid-loop failure (shared containers can hold partial state).
 
+### E9. Candidate join duplicated unselected event totals (Phase 21)
+
+- **Symptom:** Section 3 raised `ValueError: columns overlap but no suffix specified` for `SAECOUNT`, `CTCCOUNT`, `MHCOUNT`, and `CMCOUNT`.
+- **Root cause:** `anchor_frame` was the full joined feature frame and contained those totals, although they were not in the selected `anchor_columns` model panel. Joining the totals directly therefore duplicated columns.
+- **Resolution:** construct the candidate from `anchor_frame[anchor_columns]`, then join the four totals and nine aggregate features; assert the final column order matches the frozen candidate list.
+- **Rule:** when extending a selected panel from a broader feature frame, select the exact model columns before joining additions and assert the resulting panel schema.
+
 ## Kaggle pre-submission checklist
 
 1. No lifelines; imports restricted to preinstalled libraries.
