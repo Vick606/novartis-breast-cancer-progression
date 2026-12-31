@@ -1,6 +1,6 @@
 # Novartis competition progress
 
-Last updated 2026-12-28
+Last updated 2026-12-31
 
 ## Working conventions
 
@@ -414,3 +414,32 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Interpretation: the community +0.0109 kernel gain was kernel over ridge Cox; our anchor is already a pairwise model, so the replication tested a contrast the project had passed. It did not replicate here, consistent with the independent review's zero-budget expectation and the general pattern that community fold gains do not transfer.
 - The anchor replicated a fourth time: 0.6402 / 0.6428 / 0.6463 / 0.6443 across four independent seed families.
 - Strategic position: two consecutive rounds of gated experiments (Phase 18 SurvivalPFN and schedule-invariance; Phase 19 kernel pairwise) failed their prespecified gates. No locally verifiable candidate with a credible chance of beating the 0.67 public floor exists at this time. Recommendation stands: complete the portfolio and hold the submission slot.
+
+## Phase 20 preparation — compact clinical recipe replication
+
+- Prepared `notebooks/20_compact_recipe_replication.ipynb` to independently test the publicly documented compact clinical Cox/XGBoost v3 variant B against the Phase 17 pair-logistic P28D anchor on matched, fresh registry folds. The external author's public 0.70 is self-reported; this is not evidence of a guaranteed gain.
+- Frozen candidate: 123-feature variant B; Breslow Cox L2=5; three XGBoost `survival:cox` model seeds, depth 2, 226 rounds; 0.1/0.9 Cox/XGBoost within-fold rank blend. The notebook asserts the reported panel width and fails before fitting on a data/feature-definition mismatch.
+- Split seeds: 1601, 1602, 1603. Prespecified pass rule: mean paired plain-C gain >= +0.003; positive plain gain in at least 2/3 seed families; mean prior-masked and trial-like-slice gains each >= -0.002. Undefined required scores mean hold. No leaderboard tuning.
+- Validation views are registry C, prior-masked registry C, and the fixed ECOG/regimen/administratively censored trial-like registry slice. The slice is a proxy, not trial validation. No model fits have been run by the assistant; the user runs the notebook and returns saved outputs for review.
+
+## Phase 20 review — compact clinical recipe replication
+
+- The user-run notebook completed all 7 code cells with no error outputs. The 123-predictor panel assertion and numerical gradient check passed; all 30 paired fold/model scores were finite.
+- Artifact audit confirmed 3 seed summaries and 3 OOF files, each with 1,146 unique IDs and finite prediction columns. Recomputed paired gains match the saved summary and decision.
+- The candidate failed every prespecified gate: mean plain gain −0.019921 (positive in 0/3 seed families), prior-masked gain −0.025691, and trial-like proxy gain −0.020487. The saved decision is `hold_no_candidate_passed`.
+- No Kaggle submission was prepared or made. The external recipe's reported public score did not replicate as a local registry gain; the trial-like slice remains a registry proxy, not trial validation. Keep the existing 0.67 entry and hold the slot.
+
+## Phase 21 preparation — alias-harmonized burden features
+
+- New lead: an exact-competition public repository describes replacing sparse SOC/ATC code fields with broader family sums and active-code counts, plus a combined therapy count. Its README reports public 0.69, but the saved result JSON contains only local CV metrics (ensemble mean 0.6411) and no verifiable Kaggle submission reference; the repository has no license file. Do not copy its code or treat the score as verified.
+- Independent local schema audit: 263 sparse-code family columns were found in the raw patient table; 59 were zero throughout the 1,146 registry training rows. Three of those columns were nonzero in the six-row test placeholder, all on `STUDYTYPE=1` placeholder rows. `THERAPY5` was zero in training and nonzero in the placeholder. The six-row file cannot establish hidden-test prevalence or trial outcomes.
+- The current P28D anchor excludes those sparse code families and `THERAPY5`; it also excludes the supplied SAE/CTC/MH/CM totals. Phase 21 adds those four totals plus eight fixed family summaries (sum and active-code count for SAE SOC, CTC SOC, MH SOC, and concomitant-medication ATC) and `THERAPY1..5` sum: 13 candidate predictors added to the 116-feature anchor.
+- Frozen comparison: paired `LinePairs(l2=0.30, balance=True)` anchor and candidate, re-estimated on identical five-fold event-by-follow-up-quartile splits with fresh seeds 5301, 5302 and 5303. Gate: mean plain gain >= +0.003; positive plain gain in at least 2/3 seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; any undefined required score means hold.
+- Prepared `notebooks/21_alias_burden_features.ipynb`. It uses training registry rows only, keeps supplied totals separate from sparse summaries, and records artifacts under ignored `experiments/phase21_alias_burden/`. No model fits have been run by the assistant. A pass would justify review of an offline candidate, not guarantee a public score or trial improvement.
+
+## Phase 21 review — alias-harmonized burden features
+
+- The user-run notebook completed all 6 code cells with no error outputs. Section 3 initially failed because the full joined `anchor_frame` already contained the event-total columns; the candidate now selects `anchor_columns` before joining the four totals and nine aggregate features. The rerun completed successfully.
+- Artifact audit confirmed 30 finite fold/model scores (15 per model), three matching seed summaries, and three OOF files with 1,146 unique IDs and finite predictions. Recomputed gains match `decision.json`.
+- Prespecified result: mean plain gain −0.001275, positive in 1/3 seed families; mean prior-masked gain −0.002377; mean trial-like proxy gain −0.003359. All four gate criteria failed. Decision: `hold_no_candidate_passed`.
+- No Kaggle candidate was prepared or submitted; the reported 0.67 entry remains the best known submission. The trial-like axis is a registry proxy, not trial validation.
