@@ -302,10 +302,36 @@ The 30 fold/model scores are finite (15 per model); all three seed summaries mat
 
 **Decision** — `hold_no_candidate_passed`. The feature candidate was not submitted; no public score was measured. This phase provides no evidence about actual trial C.
 
-## Phase 22 — Interval-hazard rank blend (prepared)
+## Phase 22 — Interval-hazard rank blend
 
 **Question** — Does a pooled person-period interval-hazard model add complementary registry ranking signal to the P28D pair-logistic anchor?
 
 The community evidence lists IntervalHazard (person-period expansion) as a low-weight member of a public recipe, but the project has no implementation or reported result for this learner. An aggregate-only follow-up audit found a maximum of 2,416 post-landmark days; 103/1,146 patients had follow-up at or beyond day 1,800 and four events occurred later. Phase 22 therefore fixes the horizon at 1,800 days rather than extrapolating a hazard model beyond observed support. It tests one candidate: a 50/50 blend of within-fold percentile ranks from the re-estimated P28D `LinePairs(l2=0.30, balance=True)` anchor and a pooled `HistGradientBoostingClassifier` hazard learner. The hazard uses fixed 90-day intervals through 1,800 post-landmark days and fixed ByDay base parameters (`max_iter=125`, `max_leaf_nodes=5`, `learning_rate=0.045`, `l2_regularization=6`, `min_samples_leaf=20`). Censored patients contribute only fully observed intervals; events contribute their event interval. Risk is negative restricted mean survival time through the fixed horizon.
 
 Evaluate on matched five-fold event-by-follow-up-quartile splits with fresh seeds 6201, 6202 and 6203, training-fold preprocessing, prior-masked sensitivity, and the fixed ECOG/regimen/censor-at-day-1155 trial-like registry proxy. The proxy is not trial validation. Frozen gate: mean paired plain gain >= +0.003; positive plain gain in at least 2/3 seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; any undefined required score means hold. No public-score tuning. The user runs the notebook; no fits have been run by the assistant. Artifacts: `experiments/phase22_interval_hazard/` (local, ignored). A pass would justify review of an offline candidate, not a score claim or trial-performance claim.
+
+### Phase 22 review
+
+The user-run notebook completed all 6 code cells without errors. The artifact audit found 45 finite fold-score rows (15 per model), three seed summaries matching the fold results, and three OOF files with 1,146 unique IDs and finite predictions. Recomputed gains match `decision.json`.
+
+| View | Mean paired gain | Frozen gate |
+|---|---:|---|
+| Plain registry C | +0.001052 | Fail; required >= +0.003 (positive in 2/3 seed families) |
+| Prior-masked registry C | −0.008250 | Fail; required >= −0.002 |
+| Trial-like registry proxy C | −0.002708 | Fail; required >= −0.002 |
+
+The component means on plain registry C were 0.643517 for the re-estimated pair-logistic anchor, 0.633710 for interval hazard, and 0.644569 for the 50/50 blend. **Decision: `hold_no_candidate_passed`**; three of the four frozen criteria failed. The proxy remains a registry sensitivity analysis, not trial validation.
+
+At the user's explicit direction, the offline Kaggle notebook was used for Submission 4 despite the gate failure. The user reports that it scored **0.68**, improving on the previous reported best of 0.67. The provided `output.json` snapshot was empty, so the Kaggle execution/version and score were not independently audited in this review; preserve the score as user-reported. This public result does not change the local decision or show whether the trial component improved.
+
+The user reports that Kaggle permits up to three submissions per day and uses the best two for final scoring. This supersedes the project's earlier self-imposed three-slot lifetime policy. Daily slots are optional capacity for distinct candidates; do not fit blend weights to public-board outcomes.
+
+## Phase 23 preparation — censored-time AFT complementarity
+
+**Question** — Does a tree-based accelerated-failure-time objective add a distinct ranking signal to the current pair-logistic/interval-hazard submission?
+
+XGBoost `survival:cox` was tested in Phase 14, but XGBoost `survival:aft` has not been tested in the local phase record. The [official AFT guide](https://xgboost.readthedocs.io/en/stable/tutorials/aft_survival_analysis.html) represents event and right-censored labels as lower/upper time bounds, with an infinite upper bound for right censoring. The current Phase 22 blend is the local comparator and Submission 4 is the user-reported public best (0.68).
+
+Freeze the candidates before fitting: AFT alone, and a 50/50 within-fold percentile-rank blend of AFT with a freshly re-estimated Phase 22 pair-logistic/interval-hazard blend. Use the 116-feature P28D panel, matched five-fold event-by-follow-up-quartile folds, and fresh seeds 7301, 7302 and 7303. Convert `PROGRESSDAY` to time after Day 99; event labels are `[duration, duration]`, censored labels `[duration, +inf)`. Reuse Phase 14 shallow-tree settings (`max_depth=2`, `eta=0.03`, `min_child_weight=10`, `lambda=5`, `max_bin=64`, `nthread=4`, 250 rounds), with `objective=survival:aft`, normal loss and scale 1.2. Risk is negative predicted survival time. All preprocessing is fitted within each training fold.
+
+Frozen gate for either candidate: mean paired plain-C gain >= +0.002 over the re-estimated incumbent blend; positive plain gain in at least two of three seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; any undefined required score means hold. Report paired OOF rank correlation as a complementarity diagnostic, not as a selection target. If locally supported, prepare AFT-alone and AFT-plus-incumbent notebooks as distinct candidates. The user-reported three-per-day allowance and best-two final selection permit exploration, but do not justify leaderboard tuning or a claim of trial transfer. No Phase 23 notebook/results exist yet.
