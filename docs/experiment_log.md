@@ -301,3 +301,11 @@ The 30 fold/model scores are finite (15 per model); all three seed summaries mat
 | Trial-like registry proxy C | −0.003359 | Fail; required >= −0.002 |
 
 **Decision** — `hold_no_candidate_passed`. The feature candidate was not submitted; no public score was measured. This phase provides no evidence about actual trial C.
+
+## Phase 22 — Interval-hazard rank blend (prepared)
+
+**Question** — Does a pooled person-period interval-hazard model add complementary registry ranking signal to the P28D pair-logistic anchor?
+
+The community evidence lists IntervalHazard (person-period expansion) as a low-weight member of a public recipe, but the project has no implementation or reported result for this learner. An aggregate-only follow-up audit found a maximum of 2,416 post-landmark days; 103/1,146 patients had follow-up at or beyond day 1,800 and four events occurred later. Phase 22 therefore fixes the horizon at 1,800 days rather than extrapolating a hazard model beyond observed support. It tests one candidate: a 50/50 blend of within-fold percentile ranks from the re-estimated P28D `LinePairs(l2=0.30, balance=True)` anchor and a pooled `HistGradientBoostingClassifier` hazard learner. The hazard uses fixed 90-day intervals through 1,800 post-landmark days and fixed ByDay base parameters (`max_iter=125`, `max_leaf_nodes=5`, `learning_rate=0.045`, `l2_regularization=6`, `min_samples_leaf=20`). Censored patients contribute only fully observed intervals; events contribute their event interval. Risk is negative restricted mean survival time through the fixed horizon.
+
+Evaluate on matched five-fold event-by-follow-up-quartile splits with fresh seeds 6201, 6202 and 6203, training-fold preprocessing, prior-masked sensitivity, and the fixed ECOG/regimen/censor-at-day-1155 trial-like registry proxy. The proxy is not trial validation. Frozen gate: mean paired plain gain >= +0.003; positive plain gain in at least 2/3 seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; any undefined required score means hold. No public-score tuning. The user runs the notebook; no fits have been run by the assistant. Artifacts: `experiments/phase22_interval_hazard/` (local, ignored). A pass would justify review of an offline candidate, not a score claim or trial-performance claim.
