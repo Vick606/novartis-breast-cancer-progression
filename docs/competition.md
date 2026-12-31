@@ -21,3 +21,5 @@ Keep downloaded files outside version control. The visible test files contain si
 ## Submission requirements
 
 The competition accepts notebook submissions. A successful offline run must produce `submission.csv` within the stated runtime limit. Check the [competition rules](https://www.kaggle.com/competitions/novartis-breastcancer/rules) for current requirements and sharing terms.
+
+The project owner reports a current allowance of up to three submissions per day and that the best two submissions are used for final scoring. Treat this as user-reported policy and verify the Kaggle competition page/UI before the final selection. The daily allowance is a maximum, not a target.
