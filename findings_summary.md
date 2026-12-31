@@ -1,6 +1,6 @@
 # Novartis breast cancer progression prediction — findings summary
 
-> **Update (30 December 2026):** This summary covers Phases 1-9. Later work validated a compact clinical panel with staging day and domain-feature extensions (Phases 11-16), a balanced pairwise logistic that reached **0.6428** registry C under a prespecified decision rule (Phases 16-17), and three offline Kaggle submissions. Submissions 1-3 (SciPy Cox, XGBoost, pair logistic) each printed **0.67** on the public leaderboard — no improvement despite roughly +0.03 of local registry gain across the three model families. A reversed-order probe then decomposed Submission 3's 0.67 into **registry 0.64 / trial 0.70** (±0.01), locating the larger gap in the trial stratum and validating the local registry harness within 0.01. Phase 18 trial-transfer candidates (schedule-invariant panel, SurvivalPFN membership, their blends) all failed prespecified gates on fresh seeds — the slot is held. Current records: `PROGRESS.md`, `docs/experiment_log.md`, `docs/community_evidence.md`, `docs/error_log.md` and `docs/trial_transfer_study.md`.
+> **Update (31 December 2026):** This document retains the original Phases 1-9 findings below. The current project has 22 local phases and four reported Kaggle submissions. The user reports Submission 4 (the Phase 22 pair-logistic/interval-hazard blend) scored **0.68**, up from 0.67 for Submissions 1-3. Its local robustness gate failed; the Kaggle run/version was not independently audited, so the score is recorded as user-reported. The user reports three submissions/day and best two selected for final scoring. Next proposed study: XGBoost AFT versus the current Submission 4 model on fresh paired folds. Current records: `PROGRESS.md`, `docs/experiment_log.md`, `docs/findings.md`, `docs/community_evidence.md`, `docs/error_log.md` and `docs/trial_transfer_study.md`.
 
 ## Executive summary
 
@@ -50,7 +50,7 @@ At the original penalty of 0.1, full Cox scored 0.6084. Removing prior-treatment
 
 Results average outer-fold means across two split seeds. The tuned model selected penalties from 0.3, 1, 3 and 10 using inner folds. Stronger penalties were sometimes selected, but the fixed 1.0 comparison performed better on these outer splits. Differences are small and the same patients recur across seeds.
 
-## Recommended submission candidate
+## Phase 9 recommendation (historical)
 
 1. Fit Cox with fixed penalty 1.0 using the longitudinal plus prior-treatment feature set defined in `src/tuning.py`.
 2. Use the Polars feature builder and fold-safe preprocessing in `src/modeling.py`. For final fitting, learn preprocessing on all training patients and apply it to test patients.
