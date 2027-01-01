@@ -15,7 +15,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-research%20portfolio-lightgrey?style=flat-square)]
 
-**Best reported public Kaggle score 0.68** · four submissions · **best local registry validation C-index 0.6463** · **22 experiment phases** · up to three submissions/day; best two count for final (user-reported)
+**Best reported public Kaggle score 0.68** · four submissions · **best local registry validation C-index 0.6463** · **24 experiment phases** · up to three submissions/day; best two count for final (user-reported)
 
 </div>
 
@@ -34,6 +34,8 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 | Fixed-penalty Cox (Phase 9) | 0.6122 | Mean registry validation C, two repeated five-fold seeds |
 | Balanced pair logistic (Phases 16–18) | **0.6463** | Mean registry validation C; replicated 0.6402 / 0.6428 / 0.6463 across three split-seed families |
 | Phase 22 pair-logistic + interval-hazard blend | 0.6446 | Mean plain registry C; mean gain +0.00105, but frozen masking/proxy gate failed |
+| Phase 23 AFT and fixed AFT/incumbent blend | hold | Best blend gain +0.00122; below frozen +0.002 plain-C threshold |
+| Phase 24 clinical trends | hold | Mean plain-C gain +0.00060; below frozen +0.003 threshold |
 | Phase 18 trial-transfer gates | hold | SurvivalPFN, schedule-invariant panel and their blends: none passed prespecified gates |
 | Submission 01 — SciPy penalized Cox | 0.67 | Public leaderboard (participant-reported) |
 | Submission 02 — XGBoost `survival:cox` | 0.67 | Public leaderboard (participant-reported) |
@@ -52,7 +54,7 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 - 🎯 **Community recipe replication** — Apache-2.0 domain ideas and the balanced pairwise loss re-implemented locally; the pair enumeration reproduced the documented 424,721 comparable pairs and matched the competition scorer to 1e-9
 - 🛡️ **Transfer-robust validation** — prior-treatment masking, protocol-like stress shifts, pseudo-trial eligibility, event × follow-up-quartile folds
 - 📉 **Documented negative results** — the stumps-over-depth-2 gain did not replicate; QoL composites were neutral; the four-member blend failed the masking gate on two independent split families
-- 🛠️ **Operational error log** — E1–E9 environment and framework failures with root causes and prevention rules ([`docs/error_log.md`](docs/error_log.md))
+- 🛠️ **Operational error log** — E1–E10 environment, framework and notebook failures with root causes and prevention rules ([`docs/error_log.md`](docs/error_log.md))
 
 ## 🧪 Pipeline
 
