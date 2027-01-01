@@ -77,6 +77,13 @@ Operational errors met in this project, with root cause, resolution and the rule
 - **Resolution:** construct the candidate from `anchor_frame[anchor_columns]`, then join the four totals and nine aggregate features; assert the final column order matches the frozen candidate list.
 - **Rule:** when extending a selected panel from a broader feature frame, select the exact model columns before joining additions and assert the resulting panel schema.
 
+### E10. Raw and one-hot feature widths confused (Phase 24)
+
+- **Symptom:** `LinePairs.predict()` raised a matrix-multiplication dimension mismatch: the coefficient vector had width 116 while validation data had 197 encoded columns.
+- **Root cause:** Section 5 used the raw P28D column count to slice a jointly preprocessed matrix. One-hot encoding expands categorical predictors, so the first 116 encoded columns are not the 116 raw anchor predictors.
+- **Resolution:** fit separate fold-safe preprocessing transforms and models for the P28D anchor and the augmented trend panel; each model now predicts from the matching encoded matrix.
+- **Rule:** never slice transformed matrices using raw input-column counts. Transform panels separately or map transformed columns explicitly with the fitted transformer's feature names.
+
 ## Kaggle pre-submission checklist
 
 1. No lifelines; imports restricted to preinstalled libraries.
