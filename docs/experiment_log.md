@@ -345,7 +345,7 @@ The user-run notebook completed all 6 code cells with no error outputs and execu
 | AFT alone | -0.003804 | 0/3 | -0.008131 | +0.001005 | Hold |
 | 50/50 AFT/incumbent blend | +0.001221 | 3/3 | -0.001076 | +0.003037 | Hold |
 
-The AFT-alone candidate failed plain, seed-family, and masked gates. The blended candidate exceeded the masked/proxy thresholds and was positive in all seed families, but remained below the frozen +0.002 mean plain-gain threshold. Both saved decisions are `hold_no_candidate_passed`; no Kaggle candidate was prepared. The result does not alter the user-reported public 0.68 or establish trial performance.
+The AFT-alone candidate failed plain, seed-family, and masked gates. The blended candidate exceeded the masked/proxy thresholds and was positive in all seed families, but remained below the frozen +0.002 mean plain-gain threshold. Both saved decisions are `hold_no_candidate_passed`. At the user's later explicit direction, `kaggle/23_submission_05_aft_blend.ipynb` was prepared as an exploratory override, using the same fixed weights as the evaluated Phase 23 blend. Its later user-reported Kaggle result is recorded in the Submission 5 review below. This does not change the local gate or establish trial performance.
 
 ## Phase 24 preparation — within-landmark clinical trends
 
@@ -366,4 +366,12 @@ The user-run notebook completed all 6 code cells with execution counts 1–6 and
 | Trial-like registry proxy C | +0.000556 | Pass; required >= -0.002 |
 | Positive plain seed families | 2/3 | Pass; required >= 2/3 |
 
-Decision: `hold_no_candidate_passed`; the candidate failed only the required mean plain gain. No Kaggle candidate was prepared. This result is registry-only; the proxy does not measure trial performance and no public score was obtained.
+Decision: `hold_no_candidate_passed`; the candidate failed only the required mean plain gain. No Kaggle candidate from Phase 24 was prepared. This result is registry-only; the proxy does not measure trial performance and no public score was obtained.
+
+## Submission 5 preparation — AFT blend (exploratory override)
+
+At the user's explicit direction, prepared `kaggle/23_submission_05_aft_blend.ipynb`. It combines within-`STUDYTYPE` percentile ranks with fixed weights: 0.50 AFT, 0.25 P28D pair logistic, and 0.25 interval hazard. These are exactly the Phase 23 fixed 50/50 AFT/incumbent weights; no public-score-based tuning or new local fitting was performed. The Phase 23 blend missed its frozen mean plain-C gate (+0.001221 vs +0.002), so this preparation is explicitly an exploratory override, not a gate pass.
+
+### Submission 5 review
+
+The user reports running and submitting the notebook and receiving a public score of **0.68**, tying Submission 4 and not improving the displayed score. The attached `output.json` snapshot was empty, so the score and Kaggle version are not independently audited here. The local Phase 23 gate remains unchanged; this public result does not establish trial performance or show which stratum contributed to the score.
