@@ -2,7 +2,7 @@
 
 ## Current position
 
-The best reported public score is **0.68** (Submission 4, user-reported); Submissions 1–3 reported 0.67. Submission 4's Phase 22 candidate did not pass its local robustness gate, and the trial half remains unmeasured. A single rounded public score is encouraging but not proof the model change caused a gain. Phases 23 and 24 have now been run on fresh paired folds; both candidates failed their frozen plain-C thresholds. No Kaggle candidate is prepared from these studies.
+The best reported public score is **0.68** (Submissions 4 and 5, user-reported); Submissions 1–3 reported 0.67. Submission 4 failed its local robustness gate, and the trial half remains unmeasured. Submission 5 used the Phase 23 AFT/incumbent blend as an explicit exploratory override; the user reports it tied at 0.68, not improved. Its attached output snapshot was empty, so the public score remains unaudited. Phases 23 and 24 both failed their frozen local plain-C thresholds.
 
 ### Phase 23 — XGBoost AFT complementarity (completed; hold)
 
