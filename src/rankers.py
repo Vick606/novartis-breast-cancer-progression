@@ -79,6 +79,60 @@ class LinePairs:
         return np.asarray(X, dtype=float) @ self.beta
 
 
+class XGAFT:
+    """Fixed XGBoost accelerated-failure-time ranker.
+
+    Event rows use equal lower/upper bounds; right-censored rows use an
+    infinite upper bound.  Negative predicted survival time is earlier-risk.
+    """
+
+    def __init__(self, scale=1.2, seed=0, rounds=250):
+        self.scale = float(scale)
+        self.seed = int(seed)
+        self.rounds = int(rounds)
+
+    def fit(self, X, T, E):
+        import xgboost as xgb
+
+        X = np.asarray(X, dtype=float)
+        T = np.asarray(T, dtype=float)
+        E = np.asarray(E, dtype=int)
+        if X.ndim != 2 or len(X) != len(T) or len(X) != len(E):
+            raise ValueError("AFT inputs are not aligned")
+        if not np.isfinite(X).all() or not np.isfinite(T).all() or (T <= 0).any():
+            raise ValueError("AFT inputs must be finite with positive durations")
+        if not np.isin(E, (0, 1)).all():
+            raise ValueError("AFT event flags must be 0 or 1")
+
+        lower = T.copy()
+        upper = np.where(E == 1, T, np.inf)
+        dtrain = xgb.DMatrix(X, label_lower_bound=lower, label_upper_bound=upper)
+        params = {
+            "objective": "survival:aft",
+            "eval_metric": "aft-nloglik",
+            "aft_loss_distribution": "normal",
+            "aft_loss_distribution_scale": self.scale,
+            "tree_method": "hist",
+            "max_depth": 2,
+            "eta": 0.03,
+            "min_child_weight": 10,
+            "lambda": 5,
+            "max_bin": 64,
+            "nthread": 4,
+            "seed": self.seed,
+        }
+        self.model = xgb.train(params, dtrain, num_boost_round=self.rounds)
+        return self
+
+    def predict(self, X):
+        import xgboost as xgb
+
+        X = np.asarray(X, dtype=float)
+        if not np.isfinite(X).all():
+            raise ValueError("AFT predictions require finite features")
+        return -np.asarray(self.model.predict(xgb.DMatrix(X)), dtype=float)
+
+
 class ByDay:
     """"Has the disease progressed before day h?" for several h, averaged.
     Patients censored before h are excluded; the remaining ones carry inverse
