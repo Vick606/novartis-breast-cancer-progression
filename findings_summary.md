@@ -1,10 +1,12 @@
 # Novartis breast cancer progression prediction — findings summary
 
-> **Update (31 December 2026):** This document retains the original Phases 1-9 findings below. The current project has 22 local phases and four reported Kaggle submissions. The user reports Submission 4 (the Phase 22 pair-logistic/interval-hazard blend) scored **0.68**, up from 0.67 for Submissions 1-3. Its local robustness gate failed; the Kaggle run/version was not independently audited, so the score is recorded as user-reported. The user reports three submissions/day and best two selected for final scoring. Next proposed study: XGBoost AFT versus the current Submission 4 model on fresh paired folds. Current records: `PROGRESS.md`, `docs/experiment_log.md`, `docs/findings.md`, `docs/community_evidence.md`, `docs/error_log.md` and `docs/trial_transfer_study.md`.
+> **Update (1 January 2027):** This document retains the original Phases 1-9 findings below. The current project has 24 local phases and four reported Kaggle submissions. The user reports Submission 4 (the Phase 22 pair-logistic/interval-hazard blend) scored **0.68**, up from 0.67 for Submissions 1-3; the Kaggle run/version was not independently audited. Phases 23 (AFT) and 24 (clinical trends) completed with clean local runs, but neither cleared its frozen gate and neither was submitted. The current public best remains user-reported 0.68. The user reports three submissions/day and best two selected for final scoring. Current records: `PROGRESS.md`, `docs/experiment_log.md`, `docs/findings.md`, `docs/community_evidence.md`, `docs/error_log.md` and `docs/trial_transfer_study.md`.
 
 ## Executive summary
 
 The strongest simple candidate so far is a penalized Cox model using clinical, longitudinal and prior-treatment features with a fixed penalty of 1.0. It achieved a mean observational validation C-index of **0.6122** across two split seeds in Phase 9. The longitudinal-only fallback scored **0.6059**. The hidden clinical-trial cohort remains unvalidated.
+
+The more recent P28D balanced pair-logistic anchor remains the best local registry model (mean C 0.6463 across its reported independent seed families). The Phase 23 AFT blend gained +0.00122 plain C, below its +0.002 gate. Phase 24's clinical-trend block gained +0.000605, below its +0.003 gate. Both were held; the public score does not establish that either would improve 0.68.
 
 ## Data and competition
 
