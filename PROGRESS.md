@@ -475,7 +475,7 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Artifact audit: 45 fold-score rows, 6 seed/candidate summary rows, and three OOF rank files with 1,146 finite rows each; `decision.json` matches the frozen gate.
 - AFT alone: mean plain gain −0.003804, masked gain −0.008131, trial-like gain +0.001005, positive plain seed families 0/3. Hold.
 - Fixed 50/50 AFT/incumbent blend: mean plain gain +0.001221, masked gain −0.001076, trial-like gain +0.003037, positive plain seed families 3/3. It met sensitivity/proxy and seed-count criteria but missed the required mean plain gain of +0.002.
-- Decision for both candidates: `hold_no_candidate_passed`. No Kaggle notebook or submission is prepared. This result does not change the user-reported public 0.68 observation or establish trial performance.
+- Decision for both candidates: `hold_no_candidate_passed`. At Phase 23 review no Kaggle candidate was prepared. The user later explicitly requested a Submission 5 candidate; its preparation is recorded below as an exploratory override. This result does not change the user-reported public 0.68 observation or establish trial performance.
 
 ## Phase 24 preparation — within-landmark clinical trends
 
@@ -491,3 +491,9 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Artifact audit: 30 finite fold-score rows (10 per seed), 3 seed summaries, and three OOF files with 1,146 finite patient predictions each. Recomputed summary values match `decision.json`.
 - Trend candidate mean plain gain was **+0.000605**, positive in 2/3 seed families; mean prior-masked gain was **+0.000442** and trial-like registry-proxy gain **+0.000556**.
 - The candidate missed the frozen mean plain-gain threshold of +0.003. Decision: `hold_no_candidate_passed`. No Kaggle candidate was prepared. The proxy is not trial validation; the results do not establish a public score above the user-reported 0.68.
+
+## Submission 5 preparation — AFT blend (exploratory override)
+
+- At the user's explicit direction, prepared `kaggle/23_submission_05_aft_blend.ipynb` using the exact Phase 23 50/50 rank blend of AFT and the re-estimated incumbent recipe. This equals 50% AFT, 25% pair logistic and 25% interval hazard after within-study ranking.
+- Phase 23's local blend gained +0.001221 plain registry C (3/3 positive seed families), below its frozen +0.002 threshold. The gate remains failed; this is not a pass or a score prediction.
+- The user reports running and submitting the notebook; Submission 5 scored **0.68**, tying Submission 4 without improving the displayed score. The attached `output.json` snapshot was empty, so record this as user-reported rather than independently audited. The local gate remains failed and no trial-performance inference follows.
