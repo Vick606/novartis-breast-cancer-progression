@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
+import numpy as np
 import polars as pl
+from scipy.stats import theilslopes
 
 from src.data import ID, TARGETS
 from src.features import BASE_COLUMNS, EXTENDED_COLUMNS, SERIES
@@ -94,6 +96,85 @@ def summarize_history(tables: dict[str, pl.DataFrame]) -> list[tuple[str, pl.Dat
             exprs.append(pl.col("SURGERYRESIDIS").count().alias("PriorSUR_n_coded_residual"))
         pieces.append((name, frame.group_by(ID).agg(exprs)))
     return pieces
+
+
+def build_trend_features(tables: dict[str, pl.DataFrame]) -> pl.DataFrame:
+    """Robust elapsed-time slopes for repeated landmark-period measurements.
+
+    ECOG same-day readings use the worst grade; vital-sign same-day readings
+    use the median. A slope is emitted only for at least three distinct observed
+    days. Slopes are units per 100 elapsed days; visit counts and schedules are
+    not used.
+    """
+    trend_columns = [
+        "trend_ecog_ecog_slope100",
+        "trend_vs_weight_slope100",
+        "trend_vs_hrtrate_slope100",
+        "trend_vs_diabp_slope100",
+        "trend_vs_sysbp_slope100",
+    ]
+    rows = []
+    patient_values = {}
+    specs = [
+        ("ECOG", "ECOGDAY", ["ECOG"], "ecog", max),
+        ("VS", "VSTESTDAY", ["WEIGHT", "HRTRATE", "DIABP", "SYSBP"], "vs", np.nanmedian),
+    ]
+    for name, day_col, value_columns, prefix, collapse in specs:
+        frame = tables[name]
+        if frame.select((pl.col(day_col) > 99).fill_null(False).any()).item():
+            raise ValueError(f"{name}: post-landmark record")
+        records = (
+            frame.select([ID, day_col, *value_columns])
+            .drop_nulls(subset=[day_col])
+            .to_dict(as_series=False)
+        )
+        by_patient_day = {}
+        for i, patient_id in enumerate(records[ID]):
+            day = records[day_col][i]
+            if day is None or not np.isfinite(float(day)):
+                continue
+            key = (patient_id, int(day))
+            bucket = by_patient_day.setdefault(key, {})
+            for column in value_columns:
+                value = records[column][i]
+                if value is not None and np.isfinite(float(value)):
+                    bucket.setdefault(column, []).append(float(value))
+
+        grouped = {}
+        for (patient_id, day), bucket in by_patient_day.items():
+            grouped.setdefault(patient_id, {})
+            for column, values in bucket.items():
+                grouped[patient_id].setdefault(column, []).append(
+                    (day, collapse(values))
+                )
+
+        for patient_id, columns in grouped.items():
+            out = patient_values.setdefault(patient_id, {ID: patient_id})
+            for column, points in columns.items():
+                points = sorted(set((day, float(value)) for day, value in points))
+                unique_days = sorted({day for day, _ in points})
+                if len(unique_days) >= 3:
+                    by_day = {}
+                    for day, value in points:
+                        by_day.setdefault(day, []).append(value)
+                    day_values = [(day, collapse(values)) for day, values in by_day.items()]
+                    day_values.sort()
+                    days = np.asarray([p[0] for p in day_values], dtype=float)
+                    values = np.asarray([p[1] for p in day_values], dtype=float)
+                    if len(days) >= 3 and np.unique(days).size >= 3 and np.ptp(days) > 0:
+                        slope = float(theilslopes(values, days / 100.0).slope)
+                        if np.isfinite(slope):
+                            output_name = (
+                                f"trend_{prefix}_{column.lower()}_slope100"
+                            )
+                            out[output_name] = slope
+
+    for patient_id, out in patient_values.items():
+        rows.append({column: out.get(column) for column in [ID, *trend_columns]})
+    return pl.DataFrame(rows, schema={
+        ID: pl.String,
+        **{column: pl.Float64 for column in trend_columns},
+    })
 
 
 def build_features(patients: pl.DataFrame, tables: dict[str, pl.DataFrame],
