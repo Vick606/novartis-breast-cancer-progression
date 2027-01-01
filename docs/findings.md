@@ -1,6 +1,6 @@
 # Findings and limitations
 
-**Status:** research state after Phase 24 (24 phases, 4 reported Kaggle submissions, 1 probe decomposition). Live records: `PROGRESS.md` and `docs/experiment_log.md`; per-experiment detail: `docs/experiment_log.md` and `experiments/` (local). Competition runs to March 2027.
+**Status:** research state after Phase 24 (24 phases, 5 reported Kaggle submissions, 1 probe decomposition). Live records: `PROGRESS.md` and `docs/experiment_log.md`; per-experiment detail: `docs/experiment_log.md` and `experiments/` (local). Competition runs to March 2027.
 
 ## Competition and data
 
@@ -35,7 +35,7 @@
 
 - **The local registry harness is calibrated**: Phase 17 OOF 0.6428 ≈ the hidden-test registry half 0.64 measured by probe (±0.01).
 - Probe decomposition of Submission 3: **registry 0.64 / trial 0.70**. The trial half carries the larger gap to the published frontier (~0.76); the local stress and pseudo-trial proxies were conservative against the actual trial C.
-- **Submissions 1–3** (three model families, each with local registry gains) all printed public 0.67. The user reports **Submission 4 printed 0.68**. This is an encouraging public result, but one rounded score does not establish reproducible improvement or explain whether registry or trial ranking moved.
+- **Submissions 1–3** (three model families, each with local registry gains) all printed public 0.67. The user reports **Submissions 4 and 5 each printed 0.68**; Submission 5 used the fixed AFT/incumbent blend and tied, not improved on, Submission 4. Its attached output snapshot was empty, so the score is not independently audited. These rounded aggregate scores do not establish whether registry or trial ranking moved.
 - The legitimate published frontier is **0.71–0.73 aggregate** (Rank-1 notebook 0.72–0.73, decomposed ≈ registry 0.66 / trial 0.76); the trial half saturates near 0.76–0.78 across all public recipes.
 - **The public board's top (~0.80–0.84) is a leaderboard-inversion artifact**: rebuilding ~285 public recipes and inferring hidden outcomes from printed scores (Gibbs sampler), whose own authors state the gain belongs to public-board patients and the private board will score clearly lower. This technique was deliberately not used — an integrity boundary, and self-defeating on the private board.
 - **Prespecified gates did not identify a candidate**: seven consecutive rounds (Phases 18–24) failed their frozen gates. Phase 22 nevertheless produced the user-reported 0.68 public score after an explicit exploratory override; its frozen local result remains a failure.
@@ -50,7 +50,7 @@
 
 ## Current position
 
-- Recorded best: **public 0.68** (Submission 4, user-reported); submissions 1–3 each reported 0.67. Treat the score as rounded and not independently audited; preserve the successful Kaggle version as the current best.
+- Recorded best: **public 0.68** (Submissions 4 and 5, user-reported); submissions 1–3 each reported 0.67. Treat the scores as rounded and not independently audited; Submission 5 tied the prior best.
 - The user reports three submissions are allowed per day and the best two count for final scoring. This replaces the earlier self-imposed lifetime cap; it creates room for distinct, pre-specified explorations but does not remove public/private leaderboard uncertainty.
-- Phases 23 and 24 completed with clean local notebook runs but no candidate passing its frozen gate; no additional Kaggle candidate was prepared. Trial performance remains unknown; no public score is guaranteed.
-- The portfolio deliverable: reproducible pipeline (`src/`), 24 local phase notebooks, four reported Kaggle submissions, a 16-document research record, the E1–E10 error log with prevention rules, community/leaderboard analysis, an independent model review (`docs/copilot_review.md`), and this findings summary.
+- Phases 23 and 24 completed with clean local notebook runs but no candidate passing its frozen gate. The user reports Submission 5, an explicit exploratory override using the AFT/incumbent blend, scored 0.68 and tied Submission 4; the attached output snapshot was empty. Trial performance remains unknown.
+- The portfolio deliverable: reproducible pipeline (`src/`), 24 local phase notebooks, five reported Kaggle submissions, a 16-document research record, the E1–E10 error log with prevention rules, community/leaderboard analysis, an independent model review (`docs/copilot_review.md`), and this findings summary.
