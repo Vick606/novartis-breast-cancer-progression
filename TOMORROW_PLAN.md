@@ -1,25 +1,30 @@
-# Novartis breast cancer — next round after Submission 4
+# Novartis breast cancer — research status after Phase 24
 
 ## Current evidence and decision
 
 - The user reports Submission 4 scored **0.68**, improving on the prior reported best of 0.67 (Submissions 1–3). The attached output snapshot was empty, so the run and Kaggle version were not independently audited; preserve 0.68 as user-reported.
 - Phase 22's frozen gate failed: mean paired plain gain +0.001052 (2/3 positive seed families), prior-masked gain −0.008250, and trial-like registry-proxy gain −0.002708. The saved decision remains `hold_no_candidate_passed`.
+- Phase 23 completed: the AFT/incumbent blend gained +0.001221 plain C, below the frozen +0.002 threshold; AFT alone lost −0.003804. Both candidates were held.
+- Phase 24 completed: the clinical-trend block gained +0.000605 plain C, below the frozen +0.003 threshold. Other frozen criteria passed, but the candidate was held.
 - The user reports an allowance of three submissions daily, with the best two used for the final. This supersedes the earlier lifetime cap; it is capacity, not a requirement to fill all three slots.
 - There are no trial labels in local training data. The 0.68 is a useful public observation but does not establish a reproducible improvement or guarantee the private score.
 
-## Phase 23 — censored-time AFT complementarity
+## Phase 23 — censored-time AFT complementarity (completed)
 
 - **Why this next:** XGBoost `survival:cox` was tested, but the distinct `survival:aft` objective has not been evaluated locally. AFT models censored event times as intervals, potentially adding a different ordering signal to the best-performing public candidate. Its censored-label API and risk interpretation are documented in the [official XGBoost AFT guide](https://xgboost.readthedocs.io/en/stable/tutorials/aft_survival_analysis.html).
-- **Frozen candidates:** AFT alone; and an equal 50/50 within-fold percentile-rank blend of AFT with the re-estimated Phase 22 Submission 4 pair-logistic/interval-hazard recipe. Do not compare against older OOF values; refit the incumbent on the same folds.
+- **Frozen candidates:** AFT alone; and an equal 50/50 within-fold percentile-rank blend of AFT with the re-estimated Phase 22 Submission 4 pair-logistic/interval-hazard recipe. The incumbent was refit on the same folds.
 - **Inputs/labels:** P28D's 116-predictor panel. Convert follow-up to days after the Day-99 landmark; event labels are `[duration, duration]`, right-censored labels `[duration, +inf)`. AFT risk is negative predicted survival time. Keep all preprocessing fold-safe.
 - **Model protocol:** XGBoost hist CPU; `survival:aft`, normal loss, scale 1.2; reuse Phase 14 shallow-tree settings (`max_depth=2`, `eta=0.03`, `min_child_weight=10`, `lambda=5`, `max_bin=64`, `nthread=4`) and 250 rounds. No parameter search.
 - **Validation:** matched five-fold event-by-follow-up-quartile splits, fresh seeds 7301/7302/7303, plain C, prior-masked sensitivity and the fixed trial-like registry proxy. Frozen gate for either candidate: mean paired plain-C gain >= +0.002 vs incumbent, positive gain in >=2/3 seed families, mean masked and proxy deltas each >= -0.002; any undefined required score means hold. Report OOF rank correlation as a complementarity diagnostic, not a tuning target.
 - **Submission slate:** if supported, prepare AFT alone and AFT+incumbent as two genuinely distinct predictions. The third daily slot is available for a separately validated trend-feature candidate, not a post-hoc weight tweak; leave it unused if unsupported. The best-two rule limits the downside of a lower public entry, but it does not make board tuning valid.
-- **Notebook/artifacts:** proposed `notebooks/23_aft_complementarity.ipynb` and `experiments/phase23_aft_complementarity/` (local/ignored). The notebook has not yet been prepared or run. The user runs the notebook and returns saved artifacts before we choose Kaggle candidates.
+- **Result:** AFT alone mean paired plain gain −0.003804; blend gain +0.001221 (3/3 positive seed families), masked gain −0.001076, proxy gain +0.003037. The blend missed the frozen +0.002 plain threshold. Both candidates are `hold_no_candidate_passed`; no Kaggle candidate was prepared.
+- **Notebook/artifacts:** `notebooks/23_aft_complementarity.ipynb`; audited outputs are recorded in `experiments/phase23_aft_complementarity/` (local/ignored).
 
-## Next independent hypothesis — within-landmark clinical trends
+## Phase 24 — within-landmark clinical trends (completed)
 
-Test robust, elapsed-time-normalized slopes for repeated ECOG and vital-sign measurements during days 0–99, with at least three distinct observed days. Collapse same-day readings using existing rules; exclude visit counts and schedule-derived predictors. Compare the same incumbent with and without slopes on matched folds. This is a later, separate experiment so AFT and trajectory effects are not confounded. Questionnaire slopes remain excluded from the first pass because prior QoL composites were neutral.
+Tested robust Theil-Sen slopes for ECOG and vital signs, requiring at least three distinct days; same-day ECOG readings were collapsed to the worst grade and vital signs to the median. Visit counts, schedules and questionnaires were excluded. On fresh seeds 7401/7402/7403, mean plain gain was +0.000605 (positive in 2/3 seed families), masked gain +0.000442, and trial-like registry-proxy gain +0.000556. The frozen plain-gain threshold was +0.003, so the saved decision is `hold_no_candidate_passed`.
+
+The Section 5 dimension mismatch between raw and one-hot-expanded panels was fixed by fitting separate fold-safe preprocessing transforms and models for the anchor and trend panels; see E10 in `docs/error_log.md`. No Kaggle submission candidate has been prepared from Phase 24.
 
 ## Submission 4 — completed, exploratory interval-hazard rank blend
 
