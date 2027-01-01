@@ -1,6 +1,6 @@
 # Findings and limitations
 
-**Status:** research state after Phase 22 (22 phases, 4 reported Kaggle submissions, 1 probe decomposition). Live records: `PROGRESS.md` and `docs/experiment_log.md`; per-experiment detail: `docs/experiment_log.md` and `experiments/` (local). Competition runs to March 2027.
+**Status:** research state after Phase 24 (24 phases, 4 reported Kaggle submissions, 1 probe decomposition). Live records: `PROGRESS.md` and `docs/experiment_log.md`; per-experiment detail: `docs/experiment_log.md` and `experiments/` (local). Competition runs to March 2027.
 
 ## Competition and data
 
@@ -16,6 +16,7 @@
 - The ECOG maximum statistic costs almost nothing on registry (−0.0017 when removed, Phase 18). Published trial-menu rationale says visit-count-dependent maxima should transfer worse to protocol-driven schedules; that rationale is untestable here, so the claim stays a judgment, not a finding.
 - Prior-treatment features help registry ranking but are the main transfer risk: masking them costs ~0.006–0.01 aggregate across phases, and trial-side availability differs.
 - Visit counts and schedule features are a documented transfer trap ("they follow the protocol or the clinic, not the disease") — excluded from all panels.
+- Phase 24 tested five robust ECOG/vital-sign slopes requiring at least three observed days. Mean paired plain-C gain was +0.000605 (positive on 2/3 seed families); the frozen gate required +0.003, so the block was held.
 
 ## Model findings
 
@@ -25,6 +26,8 @@
 - The independently rebuilt compact clinical Cox/XGBoost recipe failed Phase 20's prespecified comparison against the pair-logistic anchor: mean paired plain gain −0.0199, prior-masked gain −0.0257, and trial-like registry-proxy gain −0.0205; 0/3 seed families had positive plain gain. It was held, not submitted.
 - Phase 21's alias-harmonized candidate (four supplied event totals, sparse-code family sums/counts, and combined therapy count) also failed its prespecified comparison: mean paired plain gain −0.0013, prior-masked gain −0.0024, and trial-like registry-proxy gain −0.0034; plain gain was positive in 1/3 seed families. It was held, not submitted.
 - Phase 22's 50/50 pair-logistic/interval-hazard blend failed three of four frozen criteria: mean plain gain +0.001052 (2/3 positive seed families), prior-masked gain −0.008250, and trial-like registry-proxy gain −0.002708. The saved decision remains `hold_no_candidate_passed`. The user reports that this candidate scored **0.68** publicly, up from 0.67; the attached run-output snapshot was empty, so this is not independently audited. It is one rounded leaderboard observation, not evidence that the local gate or a trial-transfer hypothesis passed.
+- Phase 23 AFT alone lost to its refit incumbent (mean plain gain −0.003804). Its fixed 50/50 blend gained +0.001221, positive in 3/3 seed families and within masked/proxy limits, but below the frozen +0.002 plain-gain gate. Both candidates were held.
+- Phase 24's P28D-plus-trends candidate gained +0.000605 plain C, +0.000442 masked C and +0.000556 on the trial-like registry proxy, with positive plain gain in 2/3 seed families. It missed the frozen +0.003 plain-C threshold and was held.
 - Equal-weight blends tie the single pair logistic (Phase 17: +0.0001 plain, −0.0006 masked). Blends help only with genuine disagreement — and **disagreement with worse accuracy is noise**: SurvivalPFN (0.6090 plain, ρ≈0.72, Phase 18) and the kernel member (0.6121, ρ≈0.71, Phase 19) both failed prespecified gates and dragged their blends down.
 - Equal weights beat board-searched weights in the community's own 5/5 fold test; no leaderboard-fitted weights were ever used here.
 
@@ -35,7 +38,7 @@
 - **Submissions 1–3** (three model families, each with local registry gains) all printed public 0.67. The user reports **Submission 4 printed 0.68**. This is an encouraging public result, but one rounded score does not establish reproducible improvement or explain whether registry or trial ranking moved.
 - The legitimate published frontier is **0.71–0.73 aggregate** (Rank-1 notebook 0.72–0.73, decomposed ≈ registry 0.66 / trial 0.76); the trial half saturates near 0.76–0.78 across all public recipes.
 - **The public board's top (~0.80–0.84) is a leaderboard-inversion artifact**: rebuilding ~285 public recipes and inferring hidden outcomes from printed scores (Gibbs sampler), whose own authors state the gain belongs to public-board patients and the private board will score clearly lower. This technique was deliberately not used — an integrity boundary, and self-defeating on the private board.
-- **Prespecified gates did not identify a candidate**: five consecutive rounds (Phases 18–22) failed their frozen gates. Phase 22 nevertheless produced the user-reported 0.68 public score after an explicit exploratory override; the frozen local result remains a failure.
+- **Prespecified gates did not identify a candidate**: seven consecutive rounds (Phases 18–24) failed their frozen gates. Phase 22 nevertheless produced the user-reported 0.68 public score after an explicit exploratory override; its frozen local result remains a failure.
 
 ## Limitations
 
@@ -49,5 +52,5 @@
 
 - Recorded best: **public 0.68** (Submission 4, user-reported); submissions 1–3 each reported 0.67. Treat the score as rounded and not independently audited; preserve the successful Kaggle version as the current best.
 - The user reports three submissions are allowed per day and the best two count for final scoring. This replaces the earlier self-imposed lifetime cap; it creates room for distinct, pre-specified explorations but does not remove public/private leaderboard uncertainty.
-- Phase 23's next proposed test is XGBoost AFT and a fixed blend with the current Submission 4 recipe, compared on fresh paired folds. It has not been run. Trial performance remains unknown; no score is guaranteed.
-- The portfolio deliverable: reproducible pipeline (`src/`), 22 local phase notebooks, four reported Kaggle submissions, a 16-document research record, the E1–E9 error log with prevention rules, community/leaderboard analysis, an independent model review (`docs/copilot_review.md`), and this findings summary.
+- Phases 23 and 24 completed with clean local notebook runs but no candidate passing its frozen gate; no additional Kaggle candidate was prepared. Trial performance remains unknown; no public score is guaranteed.
+- The portfolio deliverable: reproducible pipeline (`src/`), 24 local phase notebooks, four reported Kaggle submissions, a 16-document research record, the E1–E10 error log with prevention rules, community/leaderboard analysis, an independent model review (`docs/copilot_review.md`), and this findings summary.
