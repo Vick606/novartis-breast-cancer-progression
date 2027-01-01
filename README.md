@@ -15,7 +15,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-research%20portfolio-lightgrey?style=flat-square)]
 
-**Best reported public Kaggle score 0.68** · four submissions · **best local registry validation C-index 0.6463** · **24 experiment phases** · up to three submissions/day; best two count for final (user-reported)
+**Best reported public Kaggle score 0.68** · five submissions · **best local registry validation C-index 0.6463** · **24 experiment phases** · up to three submissions/day; best two count for final (user-reported)
 
 </div>
 
@@ -41,10 +41,11 @@ The competition scores the **mean of Harrell's C-index computed separately withi
 | Submission 02 — XGBoost `survival:cox` | 0.67 | Public leaderboard (participant-reported) |
 | Submission 03 — balanced pair logistic | 0.67 | Public leaderboard (participant-reported) |
 | Submission 04 — pair logistic + interval hazard | **0.68** | Public leaderboard (user-reported; Kaggle run artifacts not independently audited) |
+| Submission 05 — AFT + pair-logistic + interval-hazard blend | **0.68** | Public leaderboard (user-reported; ties Submission 04, output snapshot empty) |
 | Score decomposition (probe) | registry 0.64 / trial 0.70 | Reversed-order probe of Submission 3; ±0.01, public board |
 
 > [!NOTE]
-> **What the new score does—and does not—show.** Submissions 1–3 printed **0.67**; the user reports Submission 4 (the Phase 22 50/50 pair-logistic/interval-hazard blend) printed **0.68**. This is an encouraging +0.01 displayed change, not evidence that the trial stratum improved: the candidate failed its frozen prior-masking and trial-like-proxy gates, and the Kaggle run/version has not been independently audited here. The earlier reversed-order probe measured Submission 3 at **registry 0.64 / trial 0.70** (±0.01), leaving trial performance the central uncertainty ([method](docs/community_evidence.md)).
+> **What the leaderboard scores do—and do not—show.** Submissions 1–3 printed **0.67**; the user reports Submissions 4 and 5 each printed **0.68**. Submission 5 ties rather than improves on Submission 4; its attached output snapshot was empty, so record the result as user-reported. Neither rounded aggregate score proves the trial stratum improved: the Phase 22 and 23 candidates failed their frozen local gates, and the earlier probe measured Submission 3 at **registry 0.64 / trial 0.70** (±0.01), leaving trial performance the central uncertainty ([method](docs/community_evidence.md)).
 
 ## 🔬 What's inside
 
