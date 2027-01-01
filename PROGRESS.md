@@ -466,4 +466,28 @@ No blocker for the initial audit. Scikit-survival remains unavailable in the cur
 - Compare AFT alone and a fixed 50/50 within-fold percentile-rank blend of AFT with the Phase 22 Submission 4 recipe (pair logistic + interval hazard). Re-estimate the incumbent on the same folds; do not compare to OOF scores borrowed from previous phases.
 - Use P28D's 116 predictors and matched five-fold event-by-follow-up-quartile splits with fresh seeds 7301, 7302 and 7303. Convert event/censor times to post-Day-99 durations; events use `[duration, duration]`, censored rows `[duration, +inf)`. Use the Phase 14 shallow XGBoost settings (`max_depth=2`, `eta=0.03`, `min_child_weight=10`, `lambda=5`, `max_bin=64`, `nthread=4`, 250 rounds) with `survival:aft`, normal loss and scale 1.2; risk is negative predicted survival time. Fit preprocessing within each training fold.
 - Frozen candidate gate: mean paired plain-C gain >= +0.002 over the re-estimated Submission 4 blend; positive plain gain in at least 2/3 seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; undefined required scores mean hold. Also report AFT/anchor OOF rank correlation to distinguish a useful ensemble member from redundant disagreement.
-- Intended candidates if supported: AFT alone and equal-rank AFT + Submission 4 blend. These are distinct model hypotheses for the reported daily submission allowance; a third slot is reserved for a separately validated candidate, not a weight tweak. No Kaggle notebook is prepared yet. Local AFT results cannot establish trial performance or guarantee a public increase.
+- Intended candidates if supported: AFT alone and equal-rank AFT + Submission 4 blend. These are distinct model hypotheses for the reported daily submission allowance; a third slot is reserved for a separately validated candidate, not a weight tweak. Local AFT results cannot establish trial performance or guarantee a public increase.
+- Prepared `notebooks/23_aft_complementarity.ipynb` and added a fixed `XGAFT` ranker to `src/rankers.py`. The notebook uses fresh seeds 7301/7302/7303 and remains blocked on a gate pass before any Kaggle submission is prepared.
+
+## Phase 23 review — censored-time AFT complementarity
+
+- User-run notebook completed all 6 code cells; execution counts 1–6 are present and no error outputs are saved.
+- Artifact audit: 45 fold-score rows, 6 seed/candidate summary rows, and three OOF rank files with 1,146 finite rows each; `decision.json` matches the frozen gate.
+- AFT alone: mean plain gain −0.003804, masked gain −0.008131, trial-like gain +0.001005, positive plain seed families 0/3. Hold.
+- Fixed 50/50 AFT/incumbent blend: mean plain gain +0.001221, masked gain −0.001076, trial-like gain +0.003037, positive plain seed families 3/3. It met sensitivity/proxy and seed-count criteria but missed the required mean plain gain of +0.002.
+- Decision for both candidates: `hold_no_candidate_passed`. No Kaggle notebook or submission is prepared. This result does not change the user-reported public 0.68 observation or establish trial performance.
+
+## Phase 24 preparation — within-landmark clinical trends
+
+- New independent hypothesis: robust elapsed-time-normalized slopes from repeated ECOG and vital-sign measurements during days 0–99.
+- Minimum evidence rule: at least three distinct observed days after same-day collapse (ECOG worst grade; vital signs median). Emit slopes per 100 elapsed days only; exclude visit counts, schedule-derived features, and questionnaire slopes.
+- Candidate: P28D `LinePairs(l2=0.30, balance=True)` plus the fixed trend block, compared with the freshly re-estimated P28D anchor on identical folds.
+- Fresh split seeds: 7401, 7402 and 7403. Frozen gate: mean paired plain gain >= +0.003, positive plain gain in at least 2/3 seed families, mean prior-masked gain >= -0.002, mean trial-like registry-proxy gain >= -0.002, and finite required scores.
+- Notebook: `notebooks/24_clinical_trends.ipynb`. The Section 5 encoded-feature mismatch was fixed by fitting separate fold-safe preprocessors for the anchor and trend panels.
+
+## Phase 24 review — within-landmark clinical trends
+
+- User-run notebook completed all 6 code cells, execution counts 1–6, with no error outputs.
+- Artifact audit: 30 finite fold-score rows (10 per seed), 3 seed summaries, and three OOF files with 1,146 finite patient predictions each. Recomputed summary values match `decision.json`.
+- Trend candidate mean plain gain was **+0.000605**, positive in 2/3 seed families; mean prior-masked gain was **+0.000442** and trial-like registry-proxy gain **+0.000556**.
+- The candidate missed the frozen mean plain-gain threshold of +0.003. Decision: `hold_no_candidate_passed`. No Kaggle candidate was prepared. The proxy is not trial validation; the results do not establish a public score above the user-reported 0.68.
