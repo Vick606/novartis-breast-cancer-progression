@@ -2,10 +2,11 @@
 
 ## Current evidence and decision
 
-- The user reports Submission 4 scored **0.68**, improving on the prior reported best of 0.67 (Submissions 1–3). The attached output snapshot was empty, so the run and Kaggle version were not independently audited; preserve 0.68 as user-reported.
+- The user reports Submissions 4 and 5 each scored **0.68**; Submission 5 tied rather than improved on the prior best. Its attached output snapshot was empty, so record the score as user-reported and unaudited.
 - Phase 22's frozen gate failed: mean paired plain gain +0.001052 (2/3 positive seed families), prior-masked gain −0.008250, and trial-like registry-proxy gain −0.002708. The saved decision remains `hold_no_candidate_passed`.
 - Phase 23 completed: the AFT/incumbent blend gained +0.001221 plain C, below the frozen +0.002 threshold; AFT alone lost −0.003804. Both candidates were held.
 - Phase 24 completed: the clinical-trend block gained +0.000605 plain C, below the frozen +0.003 threshold. Other frozen criteria passed, but the candidate was held.
+- At the user's explicit direction, `kaggle/23_submission_05_aft_blend.ipynb` was prepared using the fixed Phase 23 AFT/incumbent blend as an exploratory override. The user reports that it scored 0.68 publicly; the frozen local hold remains unchanged.
 - The user reports an allowance of three submissions daily, with the best two used for the final. This supersedes the earlier lifetime cap; it is capacity, not a requirement to fill all three slots.
 - There are no trial labels in local training data. The 0.68 is a useful public observation but does not establish a reproducible improvement or guarantee the private score.
 
@@ -29,8 +30,14 @@ The Section 5 dimension mismatch between raw and one-hot-expanded panels was fix
 ## Submission 4 — completed, exploratory interval-hazard rank blend
 
 - Candidate was a 50/50 within-`STUDYTYPE` rank blend of P28D balanced pair logistic and pooled interval hazard.
-- Local gate failed; the user reports public 0.68. Keep this as the current best, but do not rewrite the gate outcome.
+- Local gate failed; the user reports public 0.68. Submission 5 is reported to tie this score; do not rewrite either local gate outcome.
 - Full local results and the public-score caveat are recorded in `PROGRESS.md`, `docs/experiment_log.md`, and `docs/findings.md`.
+
+## Submission 5 — completed, exploratory AFT blend
+
+- Fixed within-`STUDYTYPE` rank weights: 0.50 AFT, 0.25 pair logistic, 0.25 interval hazard; this exactly follows the evaluated Phase 23 blend.
+- Phase 23's local gate missed the +0.002 plain-C threshold. At the user's explicit direction, the candidate was submitted as an exploratory override.
+- The user reports a public score of 0.68, tying Submission 4. The attached output snapshot was empty, so the score remains unaudited; no trial-performance inference follows.
 
 ## Phase 22 — interval-hazard rank blend (completed)
 
