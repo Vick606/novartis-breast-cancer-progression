@@ -334,4 +334,36 @@ XGBoost `survival:cox` was tested in Phase 14, but XGBoost `survival:aft` has no
 
 Freeze the candidates before fitting: AFT alone, and a 50/50 within-fold percentile-rank blend of AFT with a freshly re-estimated Phase 22 pair-logistic/interval-hazard blend. Use the 116-feature P28D panel, matched five-fold event-by-follow-up-quartile folds, and fresh seeds 7301, 7302 and 7303. Convert `PROGRESSDAY` to time after Day 99; event labels are `[duration, duration]`, censored labels `[duration, +inf)`. Reuse Phase 14 shallow-tree settings (`max_depth=2`, `eta=0.03`, `min_child_weight=10`, `lambda=5`, `max_bin=64`, `nthread=4`, 250 rounds), with `objective=survival:aft`, normal loss and scale 1.2. Risk is negative predicted survival time. All preprocessing is fitted within each training fold.
 
-Frozen gate for either candidate: mean paired plain-C gain >= +0.002 over the re-estimated incumbent blend; positive plain gain in at least two of three seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; any undefined required score means hold. Report paired OOF rank correlation as a complementarity diagnostic, not as a selection target. If locally supported, prepare AFT-alone and AFT-plus-incumbent notebooks as distinct candidates. The user-reported three-per-day allowance and best-two final selection permit exploration, but do not justify leaderboard tuning or a claim of trial transfer. No Phase 23 notebook/results exist yet.
+Frozen gate for either candidate: mean paired plain-C gain >= +0.002 over the re-estimated incumbent blend; positive plain gain in at least two of three seed families; mean prior-masked and trial-like-proxy gains each >= -0.002; any undefined required score means hold. Report paired OOF rank correlation as a complementarity diagnostic, not as a selection target. If locally supported, prepare AFT-alone and AFT-plus-incumbent notebooks as distinct candidates. The user-reported three-per-day allowance and best-two final selection permit exploration, but do not justify leaderboard tuning or a claim of trial transfer. `notebooks/23_aft_complementarity.ipynb` and the fixed `XGAFT` ranker were prepared and run; results are recorded below, and no Kaggle candidate was prepared.
+
+### Phase 23 review
+
+The user-run notebook completed all 6 code cells with no error outputs and execution counts 1–6. The saved artifact audit found 45 fold-score rows (15 per seed), 6 seed/candidate summary rows, and three 1,146-row OOF rank files with finite predictions. Recomputed values match `decision.json`.
+
+| Candidate | Mean plain gain | Positive seed families | Mean masked gain | Mean trial-like gain | Result |
+|---|---:|---:|---:|---:|---|
+| AFT alone | -0.003804 | 0/3 | -0.008131 | +0.001005 | Hold |
+| 50/50 AFT/incumbent blend | +0.001221 | 3/3 | -0.001076 | +0.003037 | Hold |
+
+The AFT-alone candidate failed plain, seed-family, and masked gates. The blended candidate exceeded the masked/proxy thresholds and was positive in all seed families, but remained below the frozen +0.002 mean plain-gain threshold. Both saved decisions are `hold_no_candidate_passed`; no Kaggle candidate was prepared. The result does not alter the user-reported public 0.68 or establish trial performance.
+
+## Phase 24 preparation — within-landmark clinical trends
+
+**Question** — Do robust, elapsed-time-normalized slopes for repeated ECOG and vital-sign measurements add registry ranking beyond P28D?
+
+Freeze one candidate before fitting: P28D pair logistic with slope features from measurements on at least three distinct observed days between day 0 and the 99-day landmark. Collapse ECOG same-day readings to the worst grade and vital-sign same-day readings to the median. Report slopes in units per 100 elapsed days using Theil-Sen regression. Exclude visit counts, schedules, questionnaires, and public-score outcomes.
+
+Use fresh seeds 7401, 7402 and 7403 with matched event-by-follow-up-quartile five-fold splits. Re-estimate P28D on each identical fold. Frozen gate: mean paired plain gain >= +0.003, positive gain in at least two of three seed families, mean prior-masked gain >= -0.002, mean fixed trial-like registry-proxy gain >= -0.002, and finite required scores. A pass justifies preparing a distinct offline Kaggle notebook; it does not establish trial performance or guarantee a public score above 0.68.
+
+### Phase 24 review
+
+The user-run notebook completed all 6 code cells with execution counts 1–6 and no error outputs. The Section 5 preprocessing-dimension error was fixed by applying separate fold-fitted transforms to the P28D anchor and augmented trend panel. Audit found 30 finite fold-score rows (10 per seed), three summary rows, and three OOF files with 1,146 finite predictions each; recomputed summary values match the saved `decision.json`.
+
+| View | Mean paired gain | Frozen gate |
+|---|---:|---|
+| Plain registry C | +0.000605 | Fail; required >= +0.003 |
+| Prior-masked registry C | +0.000442 | Pass; required >= -0.002 |
+| Trial-like registry proxy C | +0.000556 | Pass; required >= -0.002 |
+| Positive plain seed families | 2/3 | Pass; required >= 2/3 |
+
+Decision: `hold_no_candidate_passed`; the candidate failed only the required mean plain gain. No Kaggle candidate was prepared. This result is registry-only; the proxy does not measure trial performance and no public score was obtained.
