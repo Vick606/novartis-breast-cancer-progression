@@ -1,14 +1,18 @@
 # Research roadmap
 
-## Current position and next study
+## Current position
 
-The best reported public score is **0.68** (Submission 4, user-reported); Submissions 1–3 reported 0.67. Submission 4's Phase 22 candidate did not pass its local robustness gate, and the trial half remains unmeasured. A single rounded public score is encouraging but not proof the model change caused a gain.
+The best reported public score is **0.68** (Submission 4, user-reported); Submissions 1–3 reported 0.67. Submission 4's Phase 22 candidate did not pass its local robustness gate, and the trial half remains unmeasured. A single rounded public score is encouraging but not proof the model change caused a gain. Phases 23 and 24 have now been run on fresh paired folds; both candidates failed their frozen plain-C thresholds. No Kaggle candidate is prepared from these studies.
 
-### Phase 23 — XGBoost AFT complementarity
+### Phase 23 — XGBoost AFT complementarity (completed; hold)
 
-Test the untried `survival:aft` objective against the current Phase 22 pair-logistic/interval-hazard blend on matched fresh registry folds. AFT is distinct from the already tested `survival:cox` and discrete-time hazard objectives, and natively represents right-censored times as lower/upper bounds. Candidate outputs are AFT alone and a frozen 50/50 within-fold rank blend with the incumbent. See `TOMORROW_PLAN.md` and `docs/experiment_log.md` for the prespecified settings, seeds and gate.
+The notebook completed without errors. AFT alone gained −0.003804 plain C versus the refit incumbent. The fixed 50/50 AFT/incumbent blend gained +0.001221, below its frozen +0.002 threshold. Both candidates were held; see `docs/experiment_log.md`.
 
-The reported allowance of three submissions per day and best-two final selection favors a small slate of genuinely distinct candidates, not an obligation to fill every slot or tune to the public board. Preserve the 0.68 entry and submit only after local output and Kaggle artifact validation.
+### Phase 24 — within-landmark clinical trends (completed; hold)
+
+The notebook completed without errors. Robust slopes from repeated ECOG/vital-sign observations gained +0.000605 mean plain C versus the refit P28D anchor, below the frozen +0.003 threshold. Masked, proxy, and positive-seed-count criteria passed; the candidate was held on the plain-C threshold. Details and the Section 5 dimension-error correction are in `docs/experiment_log.md` and `docs/error_log.md`.
+
+No next candidate is preselected in this roadmap. Continue to preserve the user-reported 0.68 entry. The reported allowance of three submissions per day is capacity, not a mandate; do not tune to the public board.
 
 ## Historical research priorities
 
